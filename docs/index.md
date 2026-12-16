@@ -20,7 +20,7 @@ On QGIS Plugins repository <https://plugins.qgis.org/plugins/mask/>
 
 That tool is designed to help users to quickly generate cartographic masking layer to enlight an area of interest.  
 
-Please notify any issue or enhancement request [here](https://github.com/aeag/mask_plugin/issues/)
+Please notify any issue or enhancement request [here](https://github.com/danzig666/qgis-mask/issues)
 
 ### **How to use it ?**
 
@@ -113,7 +113,7 @@ The label layer filter if neaded :
 
 Cet outil a été développé pour aider les utilisateurs à générer rapidement des couches de masque pour mettre en évidence une zone d'intérêt.
 
-Merci de notifier tout problème ou demande d'évolution [ici](https://github.com/aeag/mask_plugin/issues/)
+Merci de notifier tout problème ou demande d'évolution [ici](https://github.com/danzig666/qgis-mask/issues)
 
 ### **Comment l'utiliser ?**
 

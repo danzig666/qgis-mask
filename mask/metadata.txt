@@ -63,9 +63,9 @@ changelog=
 # tags are comma separated with spaces allowed
 tags=mask, ROI, filter labels, étiquettes, masque, zone d'intérêt
 
-homepage=https://github.com/aeag/mask
-tracker=https://github.com/aeag/mask/issues
-repository=https://github.com/aeag/mask
+homepage=https://github.com/danzig666/qgis-mask
+tracker=https://github.com/danzig666/qgis-mask/issues
+repository=https://github.com/danzig666/qgis-mask
 icon=resources/mask_icon.png
 # experimental flag
 experimental=True
