@@ -25,10 +25,13 @@ Highlight an area of interest: select polygons, and everything around them fades
 
 ## Installation
 
-1. Download `mask-manager-2.1.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
-2. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
+1. Uninstall the original *Mask* plugin, or *Mask Manager* 2.1 or older, if you have it. Your projects and options are kept.
+2. Download `mask-manager-2.2.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+3. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
-It is installed in the same folder as the original Mask plugin (`mask`), so it replaces it, and scripts that use `from mask import aeag_mask` keep working. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
+Both plugins define the `in_mask()` function, so they must not be active at the same time. Scripts written for the original plugin have to use `from mask_manager import aeag_mask`.
+
+Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
 
 ## Usage
 
@@ -82,7 +85,7 @@ The first argument of `in_mask` is the EPSG code of the features, or 0 for the o
 ## Python
 
 ```python
-from mask import aeag_mask
+from mask_manager import aeag_mask
 
 # mask the selected polygons (updates the first mask of the project, if any)
 layer = aeag_mask.do()
@@ -112,7 +115,7 @@ Mettez en valeur une zone d'intérêt : sélectionnez des polygones, et tout ce 
 
 Un projet peut contenir plusieurs masques, chacun avec son emprise, son style et son filtre d'étiquettes. Un masque peut suivre l'entité courante d'un atlas. L'extension nécessite QGIS 3.40 ou plus récent, et son interface est traduite en français.
 
-Pour l'installer, téléchargez le fichier zip de la [dernière version](https://github.com/danzig666/qgis-mask/releases/latest), puis utilisez *Installer depuis un ZIP* dans le gestionnaire d'extensions. Le mode d'emploi se trouve dans la [documentation](docs/index.md#en-français).
+Pour l'installer, désinstallez d'abord l'extension *Mask* d'origine, téléchargez le fichier zip de la [dernière version](https://github.com/danzig666/qgis-mask/releases/latest), puis utilisez *Installer depuis un ZIP* dans le gestionnaire d'extensions. Le mode d'emploi se trouve dans la [documentation](docs/index.md#en-français).
 
 ## Magyarul
 
@@ -120,7 +123,7 @@ Emelje ki az érdeklődési területet: válasszon ki poligonokat, és minden el
 
 Egy projektben több maszk is lehet, mindegyik saját területtel, stílussal és címkeszűréssel. Egy maszk követheti az atlasz aktuális elemét. A bővítményhez QGIS 3.40 vagy újabb szükséges, a felülete és a súgója magyarul is elérhető.
 
-Telepítéshez töltse le a [legújabb kiadás](https://github.com/danzig666/qgis-mask/releases/latest) zip fájlját, majd a bővítménykezelőben válassza a *Telepítés ZIP-ből* lehetőséget.
+Telepítéshez először távolítsa el az eredeti *Mask* bővítményt, töltse le a [legújabb kiadás](https://github.com/danzig666/qgis-mask/releases/latest) zip fájlját, majd a bővítménykezelőben válassza a *Telepítés ZIP-ből* lehetőséget.
 
 ## Credits
 
@@ -128,4 +131,4 @@ Original authors: Hugo Mercier ([mhugo](https://github.com/mhugo), Oslandia), Xa
 
 ## License
 
-GNU General Public License, version 2 or later. See [LICENSE](mask/LICENSE).
+GNU General Public License, version 2 or later. See [LICENSE](mask_manager/LICENSE).

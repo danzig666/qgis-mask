@@ -62,12 +62,12 @@ QCoreApplication.setApplicationName("mask-tests")
 app = QgsApplication([], True)
 app.initQgis()
 
-from mask import aeag_mask as plugin_module  # noqa: E402
-from mask import classFactory  # noqa: E402
-from mask.logic import layer_io, mask_filter, style_tools  # noqa: E402
-from mask.logic.common import MaskError  # noqa: E402
-from mask.logic.mask_parameters import MaskParameters  # noqa: E402
-from mask.ui.window_state import configuration_key, fit_rect  # noqa: E402
+from mask_manager import aeag_mask as plugin_module  # noqa: E402
+from mask_manager import classFactory  # noqa: E402
+from mask_manager.logic import layer_io, mask_filter, style_tools  # noqa: E402
+from mask_manager.logic.common import MaskError  # noqa: E402
+from mask_manager.logic.mask_parameters import MaskParameters  # noqa: E402
+from mask_manager.ui.window_state import configuration_key, fit_rect  # noqa: E402
 
 CRS = QgsCoordinateReferenceSystem("EPSG:3857")
 WGS84 = QgsCoordinateReferenceSystem("EPSG:4326")
@@ -745,7 +745,7 @@ class TestDialog(MaskTestCase):
         with self.assertRaises(MaskError):
             style_tools.load_style_file(mask.layer, path + ".missing")
 
-        from mask.ui.style_widget import RendererDialog
+        from mask_manager.ui.style_widget import RendererDialog
 
         renderer = RendererDialog(mask.layer, self.iface.canvas, dialog)
         renderer.show()

@@ -1,7 +1,7 @@
 name: "📦 Packaging & 🚀 Release"
 
 env:
-  PROJECT_FOLDER: "mask"
+  PROJECT_FOLDER: "mask_manager"
   PYTHON_VERSION: "3.10"
 
 on:
@@ -17,7 +17,7 @@ on:
     paths:
       - .github/workflows/release.yml
       - requirements/packaging.txt
-      - mask/**/*
+      - mask_manager/**/*
 
 # Allow one concurrent deployment per branch/pr
 concurrency:

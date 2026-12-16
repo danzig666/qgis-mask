@@ -82,7 +82,7 @@ You can trigger the creation of masks from the python console, or from a other p
 
 ```python
 # import plugin
-from mask import aeag_mask
+from mask_manager import aeag_mask
 # Classic call (updates the first mask of the project if there is one) : mask the selected features
 aeag_mask.do()
 
@@ -174,7 +174,7 @@ La création d'un masque peut s'effectuer par un appel à la fonction `do()`, de
 
 ```python
 # import du plugin
-from mask import aeag_mask
+from mask_manager import aeag_mask
 # Appel simple afin de masquer les entités sélectionnées
 aeag_mask.do()
 

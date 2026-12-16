@@ -8,7 +8,7 @@ qgisMaximumVersion=4.98
 description=Help to create mask, filter labels in it
 description[fr]=Aide à la création de masque, filtrage d'étiquette
 description[hu]=Maszkok létrehozása, címkék szűrése a maszkon belülre
-version=2.1.0
+version=2.2.0
 supportsQt6=True
 # end of mandatory metadata
 
@@ -18,6 +18,7 @@ about[fr]=Cette extension permet de générer un masque à partir d'une sélecti
 about[hu]=A bővítmény a kiválasztott poligonokból gyorsan maszk réteget készít, amely kiemeli az érdeklődési területet. Más rétegek címkéi is szűrhetők úgy, hogy csak ezen a területen belül jelenjenek meg.
 # Uncomment the following line and add your changelog entries:
 changelog=
+    2.2.0 : The plugin folder is renamed mask_manager, QGIS does not mix it up with the original Mask plugin any more. Uninstall the old one first. Scripts have to use "from mask_manager import aeag_mask"
     2.1.0 : Hungarian translation. The plugin is not flagged as experimental any more
     2.0.2 : Homepage, repository and issue links point to https://github.com/danzig666/qgis-mask
     2.0.1 : The plugin is renamed Mask Manager

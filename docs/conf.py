@@ -5,7 +5,7 @@ from os import environ, path
 sys.path.insert(0, path.abspath(".."))
 
 # Package
-from mask import __about__
+from mask_manager import __about__
 
 # -- Build environment -----------------------------------------------------
 on_rtd = environ.get("READTHEDOCS", None) == "True"
@@ -71,8 +71,8 @@ pygments_style = "sphinx"
 
 # -- Theme
 
-html_favicon = "../mask/resources/mask_icon.png"
-html_logo = "../mask/resources/mask_icon.png"
+html_favicon = "../mask_manager/resources/mask_icon.png"
+html_logo = "../mask_manager/resources/mask_icon.png"
 html_static_path = ["static"]
 html_theme = "furo"
 # html_theme_options = {

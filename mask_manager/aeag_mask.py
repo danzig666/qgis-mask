@@ -18,7 +18,8 @@ email                : geocatalogue@eau-adour-garonne.fr
  ***************************************************************************/
 """
 
-from qgis.core import Qgis, QgsProject
+from qgis import utils
+from qgis.core import Qgis, QgsProject, QgsSettings
 from qgis.PyQt.QtCore import QCoreApplication, QObject, QTranslator
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMenu, QToolButton
@@ -45,7 +46,7 @@ MENU = "&Mask Manager"
 def do(crs=None, poly=None, name=None, keep_layer=True, layer_id=None, new_mask=False):
     """Create or update a mask from another plugin or from the Python console
 
-        from mask import aeag_mask
+        from mask_manager import aeag_mask
         layer = aeag_mask.do()
 
     crs, poly: CRS and list of geometries of the mask. By default, the polygons
@@ -130,6 +131,7 @@ class aeag_mask(QObject):
         # plugin loaded or reloaded while a project is open
         self.on_project_read()
         self.update_actions()
+        self.check_original_plugin()
 
     def unload(self):
         global aeag_mask_instance
@@ -154,6 +156,21 @@ class aeag_mask(QObject):
             QCoreApplication.removeTranslator(self.translator)
         if aeag_mask_instance is self:
             aeag_mask_instance = None
+
+    def check_original_plugin(self):
+        """The original plugin, in the folder "mask", defines the same functions"""
+        # the plugins are still being loaded: the list of active ones is not complete
+        enabled = QgsSettings().value("PythonPlugins/mask", False, type=bool)
+        if enabled and "mask" in utils.available_plugins:
+            self.iface.messageBar().pushMessage(
+                TITLE,
+                self.tr(
+                    "The original Mask plugin is also active and conflicts with this "
+                    "one. Uninstall or disable it, then restart QGIS."
+                ),
+                Qgis.MessageLevel.Warning,
+                0,
+            )
 
     def on_project_read(self):
         self.atlas.reset()

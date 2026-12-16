@@ -1,7 +1,7 @@
 name: Linter 🐍
 
 env:
-  PROJECT_FOLDER: "mask"
+  PROJECT_FOLDER: "mask_manager"
   PYTHON_VERSION: "3.10"
 
 on:

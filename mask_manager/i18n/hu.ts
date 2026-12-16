@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!DOCTYPE TS>
-<TS version="2.1" language="fr">
+<TS version="2.1" language="hu">
 <context>
     <name>InMaskFunction</name>
     <message>
@@ -17,366 +17,366 @@ true/false
 &lt;h2&gt;Usage&lt;/h2&gt;
 in_mask(2154)&lt;br/&gt;
 in_mask(2154, 'Mask_cc0d2b12')</source>
-        <translation>&lt;h1&gt;Fonction in_mask&lt;/h1&gt;
-Renvoie vrai si l'entité courante est à l'intérieur du masque, ou si le masque n'est pas visible.&lt;br/&gt;
-Le test spatial est choisi dans la fenêtre des masques. La fonction permet de filtrer les
-étiquettes, ou de ne garder que les éléments de légende visibles dans le masque.
-&lt;h2&gt;Arguments&lt;/h2&gt;
-Code EPSG des entités évaluées (0 : système de coordonnées de la couche)&lt;br/&gt;
-Optionnel : identifiants des couches de masque à utiliser. Par défaut, tous les masques visibles.
-&lt;h2&gt;Valeur de retour&lt;/h2&gt;
-vrai/faux
-&lt;h2&gt;Utilisation&lt;/h2&gt;
-in_mask(2154)&lt;br/&gt;
-in_mask(2154, 'Mask_cc0d2b12')</translation>
+        <translation>&lt;h1&gt;in_mask függvény&lt;/h1&gt;
+Igaz értéket ad, ha az aktuális elem a maszkon belül van, vagy ha a maszk nem látható.&lt;br/&gt;
+A térbeli vizsgálat módja a maszkok ablakában választható ki. A függvénnyel szűrhetők a
+címkék, vagy a jelmagyarázat a maszkon belül látható elemekre.
+&lt;h2&gt;Argumentumok&lt;/h2&gt;
+A vizsgált elemek EPSG kódja (0: a réteg koordináta-rendszere)&lt;br/&gt;
+Nem kötelező: a használandó maszk rétegek azonosítói. Alapesetben az összes látható maszk.
+&lt;h2&gt;Visszatérési érték&lt;/h2&gt;
+igaz/hamis
+&lt;h2&gt;Használat&lt;/h2&gt;
+in_mask(23700)&lt;br/&gt;
+in_mask(23700, 'Mask_cc0d2b12')</translation>
     </message>
 </context><context>
     <name>Mask</name>
     <message>
-        <location filename="..\logic\layer_io.py" line="74" />
+        <location filename="..\logic\layer_io.py" line="80" />
         <source>Cannot write the mask to its layer: {}</source>
-        <translation>Impossible d'écrire le masque dans sa couche : {}</translation>
+        <translation>A maszk nem írható a rétegébe: {}</translation>
     </message>
     <message>
-        <location filename="..\logic\layer_io.py" line="83" />
+        <location filename="..\logic\layer_io.py" line="90" />
         <source>Unknown file format: {}</source>
-        <translation>Format de fichier inconnu : {}</translation>
+        <translation>Ismeretlen fájlformátum: {}</translation>
     </message>
     <message>
-        <location filename="..\logic\layer_io.py" line="130" />
+        <location filename="..\logic\layer_io.py" line="136" />
         <source>Cannot save the mask: {}</source>
-        <translation>Impossible d'enregistrer le masque : {}</translation>
+        <translation>A maszk nem menthető: {}</translation>
     </message>
     <message>
-        <location filename="..\logic\layer_io.py" line="135" />
+        <location filename="..\logic\layer_io.py" line="141" />
         <source>The saved mask cannot be read. Check file name, format and extension.</source>
-        <translation>Le masque enregistré est illisible. Vérifiez le nom du fichier, le format et l'extension.</translation>
+        <translation>A mentett maszk nem olvasható. Ellenőrizze a fájl nevét, formátumát és kiterjesztését.</translation>
     </message>
     <message>
         <location filename="..\logic\mask_manager.py" line="51" />
         <source>The mask needs at least one polygon.</source>
-        <translation>Le masque a besoin d'au moins un polygone.</translation>
+        <translation>A maszkhoz legalább egy poligon szükséges.</translation>
     </message>
     <message>
         <location filename="..\logic\mask_manager.py" line="59" />
         <source>The resulting mask is empty. Check the polygons and the buffer.</source>
-        <translation>Le masque obtenu est vide. Vérifiez les polygones et le tampon.</translation>
+        <translation>Az eredményül kapott maszk üres. Ellenőrizze a poligonokat és az övezetet.</translation>
     </message>
     <message>
-        <location filename="..\logic\mask_manager.py" line="75" />
+        <location filename="..\logic\mask_manager.py" line="76" />
         <source>Cannot transform the polygons to {}: {}</source>
-        <translation>Impossible de transformer les polygones vers {} : {}</translation>
+        <translation>A poligonok nem transzformálhatók ebbe a koordináta-rendszerbe: {}: {}</translation>
     </message>
     <message>
         <location filename="..\logic\style_tools.py" line="72" />
         <source>Cannot load this style: {}</source>
-        <translation>Impossible de charger ce style : {}</translation>
+        <translation>A stílus nem tölthető be: {}</translation>
     </message>
     <message>
         <location filename="..\logic\style_tools.py" line="77" />
         <source>This style cannot be used for a mask.</source>
-        <translation>Ce style ne peut pas être utilisé pour un masque.</translation>
+        <translation>Ez a stílus nem használható maszkhoz.</translation>
     </message>
     <message>
         <location filename="..\logic\style_tools.py" line="86" />
         <source>Cannot save this style: {}</source>
-        <translation>Impossible d'enregistrer ce style : {}</translation>
+        <translation>A stílus nem menthető: {}</translation>
     </message>
 </context><context>
     <name>MaskDialog</name>
     <message>
         <location filename="..\ui\mask_dialog.py" line="99" />
         <source>Masks</source>
-        <translation>Masques</translation>
+        <translation>Maszkok</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="134" />
         <source>Add a mask from the selected polygons</source>
-        <translation>Ajouter un masque à partir des polygones sélectionnés</translation>
+        <translation>Maszk hozzáadása a kiválasztott poligonokból</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="139" />
         <source>Duplicate this mask</source>
-        <translation>Dupliquer ce masque</translation>
+        <translation>Maszk megkettőzése</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="143" />
         <source>Zoom to this mask</source>
-        <translation>Zoomer sur ce masque</translation>
+        <translation>Nagyítás erre a maszkra</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="146" />
         <source>Remove this mask</source>
-        <translation>Supprimer ce masque</translation>
+        <translation>Maszk eltávolítása</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="161" />
         <source>Area</source>
-        <translation>Emprise</translation>
+        <translation>Terület</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="163" />
         <source>Style</source>
-        <translation>Style</translation>
+        <translation>Stílus</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="166" />
         <source>Labels</source>
-        <translation>Étiquettes</translation>
+        <translation>Címkék</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="169" />
         <source>Advanced</source>
-        <translation>Avancé</translation>
+        <translation>Speciális</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="173" />
         <source>Select one or several polygons on the map, then click on + to create a mask.
 
 This window can stay open in the meantime.</source>
-        <translation>Sélectionnez un ou plusieurs polygones sur la carte, puis cliquez sur + pour créer un masque.
+        <translation>Válasszon ki egy vagy több poligont a térképen, majd kattintson a + gombra a maszk létrehozásához.
 
-Cette fenêtre peut rester ouverte pendant ce temps.</translation>
+Ez az ablak közben nyitva maradhat.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="204" />
         <source>Defaults</source>
-        <translation>Défauts</translation>
+        <translation>Alapértékek</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="207" />
         <source>Save these options as defaults</source>
-        <translation>Enregistrer ces options par défaut</translation>
+        <translation>Beállítások mentése alapértékként</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="208" />
         <source>Load the default options</source>
-        <translation>Charger les options par défaut</translation>
+        <translation>Alapértékek betöltése</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="209" />
         <source>Forget my defaults</source>
-        <translation>Oublier mes options par défaut</translation>
+        <translation>Saját alapértékek törlése</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="245" />
         <source>Add the selection</source>
-        <translation>Ajouter la sélection</translation>
+        <translation>Kiválasztás hozzáadása</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="251" />
         <source>Polygons</source>
-        <translation>Polygones</translation>
+        <translation>Poligonok</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="261" />
         <source>Buffer</source>
-        <translation>Tampon</translation>
+        <translation>Övezet</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="268" />
         <source>A negative distance shrinks the mask area</source>
-        <translation>Une distance négative réduit l'emprise du masque</translation>
+        <translation>Negatív távolság esetén a maszk területe csökken</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="275" />
         <source>Number of segments used to draw a quarter of circle</source>
-        <translation>Nombre de segments pour dessiner un quart de cercle</translation>
+        <translation>A negyedkör rajzolásához használt szakaszok száma</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="279" />
         <source>Distance</source>
-        <translation>Distance</translation>
+        <translation>Távolság</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="280" />
         <source>Segments</source>
-        <translation>Segments</translation>
+        <translation>Szakaszok</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="285" />
         <source>Name</source>
-        <translation>Nom</translation>
+        <translation>Név</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="299" />
         <source>Only show the labels of these layers inside the mask:</source>
-        <translation>N'afficher les étiquettes de ces couches qu'à l'intérieur du masque :</translation>
+        <translation>Ezeknek a rétegeknek a címkéi csak a maszkon belül jelenjenek meg:</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="304" />
         <source>Select all</source>
-        <translation>Tout sélectionner</translation>
+        <translation>Összes kiválasztása</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="306" />
         <source>Unselect all</source>
-        <translation>Tout désélectionner</translation>
+        <translation>Kiválasztás megszüntetése</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="316" />
         <source>if they intersect the mask area (exact, slower)</source>
-        <translation>s'ils croisent l'emprise du masque (exact, plus lent)</translation>
+        <translation>ha metszik a maszk területét (pontos, lassabb)</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="317" />
         <source>if their centroid is inside</source>
-        <translation>si leur centroïde est à l'intérieur</translation>
+        <translation>ha a középpontjuk (centrális) belül van</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="318" />
         <source>if a point on their surface is inside</source>
-        <translation>si un point de leur surface est à l'intérieur</translation>
+        <translation>ha a felületük egy pontja belül van</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="324" />
         <source>if they intersect the mask area</source>
-        <translation>si elles croisent l'emprise du masque</translation>
+        <translation>ha metszik a maszk területét</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="325" />
         <source>if they are entirely inside</source>
-        <translation>si elles sont entièrement à l'intérieur</translation>
+        <translation>ha teljes egészükben belül vannak</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="329" />
         <source>inside at least one of them</source>
-        <translation>à l'intérieur d'au moins l'un d'eux</translation>
+        <translation>ha legalább az egyiken belül vannak</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="330" />
         <source>inside all of them</source>
-        <translation>à l'intérieur de tous</translation>
+        <translation>ha mindegyiken belül vannak</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="332" />
         <source>Used when the labels of a layer are filtered by several visible masks. This option is common to all the masks of the project.</source>
-        <translation>Utilisé lorsque les étiquettes d'une couche sont filtrées par plusieurs masques visibles. Cette option est commune à tous les masques du projet.</translation>
+        <translation>Akkor számít, ha egy réteg címkéit több látható maszk is szűri. Ez a beállítás a projekt összes maszkjára közös.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="344" />
         <source>Show polygon labels</source>
-        <translation>Afficher les étiquettes des polygones</translation>
+        <translation>Poligonok címkéi láthatók,</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="345" />
         <source>Show line labels</source>
-        <translation>Afficher les étiquettes des lignes</translation>
+        <translation>Vonalak címkéi láthatók,</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="346" />
         <source>With several masks, show labels</source>
-        <translation>Avec plusieurs masques, afficher les étiquettes</translation>
+        <translation>Több maszknál a címkék láthatók,</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="357" />
         <source>Save the mask layer to a file</source>
-        <translation>Enregistrer la couche du masque dans un fichier</translation>
+        <translation>Maszk réteg mentése fájlba</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="360" />
         <source>By default the mask is stored in the project</source>
-        <translation>Par défaut, le masque est stocké dans le projet</translation>
+        <translation>Alapesetben a maszkot a projekt tárolja</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="372" />
         <source>Save the mask layer as</source>
-        <translation>Enregistrer la couche du masque sous</translation>
+        <translation>Maszk réteg mentése másként</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="377" />
         <source>On-the-fly simplification</source>
-        <translation>Simplification à la volée</translation>
+        <translation>Menet közbeni egyszerűsítés</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="380" />
         <source>Simplify the mask geometry used in expressions (in_mask, $mask_geometry). The displayed mask is not modified.</source>
-        <translation>Simplifie la géométrie du masque utilisée dans les expressions (in_mask, $mask_geometry). Le masque affiché n'est pas modifié.</translation>
+        <translation>A kifejezésekben (in_mask, $mask_geometry) használt maszk geometria egyszerűsítése. A megjelenített maszk nem változik.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="390" />
         <source>pixels</source>
-        <translation>pixels</translation>
+        <translation>pixel</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="393" />
         <source>Tolerance</source>
-        <translation>Tolérance</translation>
+        <translation>Tűréshatár</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="396" />
         <source>Follow the current feature of the layout atlases</source>
-        <translation>Suivre l'entité courante des atlas de mise en page</translation>
+        <translation>Kövesse az elrendezések atlaszának aktuális elemét</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="489" />
         <source>Not created yet</source>
-        <translation>Pas encore créé</translation>
+        <translation>Még nincs létrehozva</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="521" />
         <source>Select at least one polygon in the active layer first.</source>
-        <translation>Sélectionnez d'abord au moins un polygone dans la couche active.</translation>
+        <translation>Először válasszon ki legalább egy poligont az aktív rétegen.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="530" />
         <source>Mask</source>
-        <translation>Masque</translation>
+        <translation>Maszk</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="557" />
         <source>“{}” will be removed from the project when you apply.</source>
-        <translation>« {} » sera supprimé du projet lorsque vous appliquerez.</translation>
+        <translation>„{}” az alkalmazáskor törlődik a projektből.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="672" />
         <source>Polygons: {}</source>
-        <translation>Polygones : {}</translation>
+        <translation>Poligonok: {}</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="708" />
         <source>Replace with the selection ({})</source>
-        <translation>Remplacer par la sélection ({})</translation>
+        <translation>Csere a kiválasztásra ({})</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="713" />
         <source>Selection of the layer “{}”</source>
-        <translation>Sélection de la couche « {} »</translation>
+        <translation>Kiválasztás a(z) „{}” rétegen</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="715" />
         <source>Select polygons on the map to change the mask area.</source>
-        <translation>Sélectionnez des polygones sur la carte pour modifier l'emprise du masque.</translation>
+        <translation>A maszk területének módosításához válasszon ki poligonokat a térképen.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="741" />
         <source>These options will be used for the next masks.</source>
-        <translation>Ces options seront utilisées pour les prochains masques.</translation>
+        <translation>A következő maszkok ezekkel a beállításokkal készülnek.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="762" />
         <source>The next masks will use the options of the plugin.</source>
-        <translation>Les prochains masques utiliseront les options de l'extension.</translation>
+        <translation>A következő maszkok a bővítmény alapbeállításaival készülnek.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="778" />
         <source>Choose a file where to save the mask.</source>
-        <translation>Choisissez un fichier où enregistrer le masque.</translation>
+        <translation>Adja meg a fájlt, amelybe a maszkot menteni szeretné.</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="787" />
         <source>Replace file</source>
-        <translation>Remplacer le fichier</translation>
+        <translation>Fájl cseréje</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="788" />
         <source>{} already exists. Do you want to replace it?</source>
-        <translation>{} existe déjà. Voulez-vous le remplacer ?</translation>
+        <translation>{} már létezik. Lecseréli?</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="812" />
         <source>Rendering simplification</source>
-        <translation>Simplification du rendu</translation>
+        <translation>Megjelenítés egyszerűsítése</translation>
     </message>
     <message>
         <location filename="..\ui\mask_dialog.py" line="813" />
@@ -385,11 +385,11 @@ Cette fenêtre peut rester ouverte pendant ce temps.</translation>
 {}
 
 Disable their simplification?</source>
-        <translation>Le filtre exact des étiquettes a besoin des géométries réelles, mais ces couches sont simplifiées lors du rendu :
+        <translation>A pontos címkeszűréshez a valódi geometriákra van szükség, de ezek a rétegek rajzoláskor egyszerűsítve jelennek meg:
 
 {}
 
-Désactiver leur simplification ?</translation>
+Kikapcsolja az egyszerűsítésüket?</translation>
     </message>
 </context><context>
     <name>MaskGeometryFunction</name>
@@ -402,11 +402,11 @@ the mask window.
 &lt;h2&gt;Return value&lt;/h2&gt;
 A geometry</source>
         <translation>&lt;h1&gt;$mask_geometry&lt;/h1&gt;
-Géométrie du masque visible, dans le système de coordonnées de la couche du masque.&lt;br/&gt;
-Lorsque plusieurs masques sont visibles, leurs géométries sont combinées, voir l'onglet
-des étiquettes de la fenêtre des masques.
-&lt;h2&gt;Valeur de retour&lt;/h2&gt;
-Une géométrie</translation>
+A látható maszk geometriája, a maszk réteg koordináta-rendszerében.&lt;br/&gt;
+Ha több maszk látható, a geometriájuk egyesítve szerepel, lásd a maszkok ablakának
+Címkék lapját.
+&lt;h2&gt;Visszatérési érték&lt;/h2&gt;
+Geometria</translation>
     </message>
     <message>
         <location filename="..\logic\expressions.py" line="54" />
@@ -416,11 +416,11 @@ Geometry of one or several masks, in the coordinate system of the first one.&lt;
 Ids of the mask layers. Without any id, all the visible masks are used.
 &lt;h2&gt;Usage&lt;/h2&gt;
 mask_geometry('Mask_cc0d2b12')</source>
-        <translation>&lt;h1&gt;Fonction mask_geometry&lt;/h1&gt;
-Géométrie d'un ou plusieurs masques, dans le système de coordonnées du premier.&lt;br/&gt;
-&lt;h2&gt;Arguments&lt;/h2&gt;
-Identifiants des couches de masque. Sans identifiant, tous les masques visibles sont utilisés.
-&lt;h2&gt;Utilisation&lt;/h2&gt;
+        <translation>&lt;h1&gt;mask_geometry függvény&lt;/h1&gt;
+Egy vagy több maszk geometriája, az első maszk koordináta-rendszerében.&lt;br/&gt;
+&lt;h2&gt;Argumentumok&lt;/h2&gt;
+A maszk rétegek azonosítói. Azonosító nélkül az összes látható maszk.
+&lt;h2&gt;Használat&lt;/h2&gt;
 mask_geometry('Mask_cc0d2b12')</translation>
     </message>
 </context><context>
@@ -428,149 +428,151 @@ mask_geometry('Mask_cc0d2b12')</translation>
     <message>
         <location filename="..\ui\style_widget.py" line="78" />
         <source>Mask symbol</source>
-        <translation>Symbole du masque</translation>
+        <translation>Maszk szimbóluma</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="85" />
         <source>Click to edit the symbol, use the arrow to change its color</source>
-        <translation>Cliquez pour modifier le symbole, utilisez la flèche pour changer sa couleur</translation>
+        <translation>Kattintson a szimbólum szerkesztéséhez, a nyíllal a színét módosíthatja</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="91" />
         <source>This mask uses an advanced renderer. Choosing a saved symbol will replace it by a single symbol.</source>
-        <translation>Ce masque utilise un moteur de rendu avancé. Choisir un symbole enregistré le remplacera par un symbole unique.</translation>
+        <translation>Ez a maszk összetett megjelenítőt használ. Ha mentett szimbólumot választ, azt egyetlen szimbólum váltja fel.</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="98" />
         <source>All symbology options…</source>
-        <translation>Toutes les options de symbologie…</translation>
+        <translation>Minden jelrendszer beállítás…</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="105" />
         <source>Style</source>
-        <translation>Style</translation>
+        <translation>Stílus</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="109" />
         <source>Load style from file…</source>
-        <translation>Charger le style depuis un fichier…</translation>
+        <translation>Stílus betöltése fájlból…</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="110" />
         <source>Save style to file…</source>
-        <translation>Enregistrer le style dans un fichier…</translation>
+        <translation>Stílus mentése fájlba…</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="112" />
         <source>Restore default style</source>
-        <translation>Rétablir le style par défaut</translation>
+        <translation>Alapértelmezett stílus visszaállítása</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="113" />
         <source>Restore plugin style</source>
-        <translation>Rétablir le style de l'extension</translation>
+        <translation>A bővítmény stílusának visszaállítása</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="143" />
         <source>Symbol</source>
-        <translation>Symbole</translation>
+        <translation>Szimbólum</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="146" />
         <source>Opacity</source>
-        <translation>Opacité</translation>
+        <translation>Átlátszatlanság</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="147" />
         <source>Blending mode</source>
-        <translation>Mode de fusion</translation>
+        <translation>Keverési mód</translation>
     </message>
     <message>
         <location filename="..\ui\style_widget.py" line="149" />
         <source>Saved styles</source>
-        <translation>Styles enregistrés</translation>
+        <translation>Mentett stílusok</translation>
     </message>
     <message>
-        <location filename="..\ui\style_widget.py" line="200" />
+        <location filename="..\ui\style_widget.py" line="204" />
         <source>Only a single symbol can be saved.</source>
-        <translation>Seul un symbole unique peut être enregistré.</translation>
+        <translation>Csak egyetlen szimbólum menthető.</translation>
     </message>
     <message>
-        <location filename="..\ui\style_widget.py" line="209" />
+        <location filename="..\ui\style_widget.py" line="213" />
         <source>A symbol named “{}” already exists.</source>
-        <translation>Un symbole nommé « {} » existe déjà.</translation>
+        <translation>Már létezik „{}” nevű szimbólum.</translation>
     </message>
     <message>
-        <location filename="..\ui\style_widget.py" line="237" />
+        <location filename="..\ui\style_widget.py" line="241" />
         <source>Load style</source>
-        <translation>Charger le style</translation>
+        <translation>Stílus betöltése</translation>
     </message>
     <message>
-        <location filename="..\ui\style_widget.py" line="251" />
-        <location filename="..\ui\style_widget.py" line="239" />
+        <location filename="..\ui\style_widget.py" line="255" />
+        <location filename="..\ui\style_widget.py" line="243" />
         <source>QGIS layer style</source>
-        <translation>Style de couche QGIS</translation>
+        <translation>QGIS rétegstílus</translation>
     </message>
     <message>
-        <location filename="..\ui\style_widget.py" line="249" />
+        <location filename="..\ui\style_widget.py" line="253" />
         <source>Save style</source>
-        <translation>Enregistrer le style</translation>
+        <translation>Stílus mentése</translation>
     </message>
 </context><context>
     <name>RendererDialog</name>
     <message>
         <location filename="..\ui\style_widget.py" line="41" />
         <source>Mask symbology</source>
-        <translation>Symbologie du masque</translation>
+        <translation>Maszk jelrendszere</translation>
     </message>
 </context><context>
     <name>aeag_mask</name>
     <message>
-        <location filename="..\aeag_mask.py" line="94" />
+        <location filename="..\aeag_mask.py" line="96" />
         <source>Masks…</source>
-        <translation>Masques…</translation>
-    </message>
-    <message>
-        <location filename="..\aeag_mask.py" line="95" />
-        <source>Create and edit the masks of the project</source>
-        <translation>Créer et modifier les masques du projet</translation>
+        <translation>Maszkok…</translation>
     </message>
     <message>
         <location filename="..\aeag_mask.py" line="97" />
-        <source>Mask the selected polygons</source>
-        <translation>Masquer autour des polygones sélectionnés</translation>
+        <source>Create and edit the masks of the project</source>
+        <translation>A projekt maszkjainak létrehozása és szerkesztése</translation>
     </message>
     <message>
         <location filename="..\aeag_mask.py" line="99" />
-        <source>Create a mask from the selected polygons, with the default options</source>
-        <translation>Créer un masque à partir des polygones sélectionnés, avec les options par défaut</translation>
+        <source>Mask the selected polygons</source>
+        <translation>Maszk a kiválasztott poligonok köré</translation>
     </message>
     <message>
-        <location filename="..\aeag_mask.py" line="102" />
+        <location filename="..\aeag_mask.py" line="101" />
+        <source>Create a mask from the selected polygons, with the default options</source>
+        <translation>Maszk létrehozása a kiválasztott poligonokból, az alapértékekkel</translation>
+    </message>
+    <message>
+        <location filename="..\aeag_mask.py" line="106" />
         <source>Documentation</source>
-        <translation>Documentation</translation>
+        <translation>Dokumentáció</translation>
+    </message>
+    <message>
+        <location filename="..\aeag_mask.py" line="167" />
+        <source>The original Mask plugin is also active and conflicts with this one. Uninstall or disable it, then restart QGIS.</source>
+        <translation>Az eredeti Mask bővítmény is aktív, és ütközik ezzel. Távolítsa el vagy kapcsolja ki, majd indítsa újra a QGIS-t.</translation>
+    </message>
+    <message>
+        <location filename="..\aeag_mask.py" line="181" />
+        <source>The options of {} were saved by an old version and cannot be read. The area was kept, check the other options.</source>
+        <translation>{}: a beállításokat egy régi verzió mentette, ezért nem olvashatók. A terület megmaradt, ellenőrizze a többi beállítást.</translation>
+    </message>
+    <message>
+        <location filename="..\aeag_mask.py" line="219" />
+        <source>Mask</source>
+        <translation>Maszk</translation>
     </message>
     <message>
         <location filename="..\aeag_mask.py" line="233" />
-        <location filename="..\aeag_mask.py" line="198" />
-        <location filename="..\aeag_mask.py" line="186" />
-        <location filename="..\aeag_mask.py" line="159" />
-        <source>Mask</source>
-        <translation>Masque</translation>
-    </message>
-    <message>
-        <location filename="..\aeag_mask.py" line="160" />
-        <source>The options of {} were saved by an old version and cannot be read. The area was kept, check the other options.</source>
-        <translation>Les options de {} ont été enregistrées par une ancienne version et sont illisibles. L'emprise a été conservée, vérifiez les autres options.</translation>
-    </message>
-    <message>
-        <location filename="..\aeag_mask.py" line="212" />
         <source>{} is not the id of a mask layer.</source>
-        <translation>{} n'est pas l'identifiant d'une couche de masque.</translation>
+        <translation>{} nem egy maszk réteg azonosítója.</translation>
     </message>
     <message>
-        <location filename="..\aeag_mask.py" line="234" />
+        <location filename="..\aeag_mask.py" line="255" />
         <source>Select at least one polygon in the active layer first.</source>
-        <translation>Sélectionnez d'abord au moins un polygone dans la couche active.</translation>
+        <translation>Először válasszon ki legalább egy poligont az aktív rétegen.</translation>
     </message>
 </context></TS>
