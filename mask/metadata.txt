@@ -7,7 +7,7 @@ qgisMaximumVersion=4.98
 
 description=Help to create mask, filter labels in it
 description[fr]=Aide à la création de masque, filtrage d'étiquette
-version=2.0.1
+version=2.0.2
 supportsQt6=True
 # end of mandatory metadata
 
@@ -16,6 +16,7 @@ about=This plugin allows user to quickly transform a polygon selection into a ma
 about[fr]=Cette extension permet de générer un masque à partir d'une sélection de polygones. Le plugin permet également de filtrer l'étiquetage uniquement pour les objets à l'intérieur de ce masque.
 # Uncomment the following line and add your changelog entries:
 changelog=
+    2.0.2 : Homepage, repository and issue links point to https://github.com/danzig666/qgis-mask
     2.0.1 : The plugin is renamed Mask Manager
     2.0.0 : Several masks in a project, identified by their layer id. New resizable window that can stay open while polygons are selected, and remembers its position for each monitor configuration
     - Style edited with the standard QGIS widgets: symbol button, style library, full symbology options, QML files

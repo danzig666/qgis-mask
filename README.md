@@ -24,7 +24,7 @@ Highlight an area of interest: select polygons, and everything around them fades
 
 ## Installation
 
-1. Download `mask-manager-2.0.1.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+1. Download `mask-manager-2.0.2.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
 2. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
 It is installed in the same folder as the original Mask plugin (`mask`), so it replaces it, and scripts that use `from mask import aeag_mask` keep working. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
