@@ -38,7 +38,8 @@ from .ui.mask_dialog import ICON, MaskDialog, show_mask
 
 aeag_mask_instance = None
 
-MENU = "&Mask"
+TITLE = "Mask Manager"
+MENU = "&Mask Manager"
 
 
 def do(crs=None, poly=None, name=None, keep_layer=True, layer_id=None, new_mask=False):
@@ -159,7 +160,7 @@ class aeag_mask(QObject):
         incomplete = self.manager.load()
         if incomplete:
             self.iface.messageBar().pushMessage(
-                self.tr("Mask"),
+                TITLE,
                 self.tr(
                     "The options of {} were saved by an old version and cannot be "
                     "read. The area was kept, check the other options."
@@ -186,7 +187,7 @@ class aeag_mask(QObject):
             self.do(new_mask=True)
         except MaskError as e:
             self.iface.messageBar().pushMessage(
-                self.tr("Mask"), str(e), Qgis.MessageLevel.Warning
+                TITLE, str(e), Qgis.MessageLevel.Warning
             )
 
     def _new_parameters(self):
@@ -233,7 +234,7 @@ class aeag_mask(QObject):
             )
         else:
             self.iface.messageBar().pushMessage(
-                self.tr("Mask"),
+                TITLE,
                 self.tr("Select at least one polygon in the active layer first."),
                 Qgis.MessageLevel.Info,
             )

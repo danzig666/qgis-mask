@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/static/mask_icon.png" width="128" alt="Mask icon"></p>
+<p align="center"><img src="docs/static/mask_icon.png" width="128" alt="Mask Manager icon"></p>
 
-# Mask, a QGIS plugin
+# Mask Manager, a QGIS plugin
 
 Highlight an area of interest: select polygons, and everything around them fades out. Labels can be limited to the same area.
 
@@ -10,7 +10,7 @@ Highlight an area of interest: select polygons, and everything around them fades
 | --- | --- |
 | ![Selected polygons](docs/static/screenshots/selection.png) | ![The resulting mask](docs/static/screenshots/result.png) |
 
-> This repository is a fork of [aeag/mask](https://github.com/aeag/mask), the original plugin. Version 2.0.0 is published here only, not in the official QGIS plugin repository.
+> This repository is a fork of [aeag/mask](https://github.com/aeag/mask), the original Mask plugin. Mask Manager is published here only, not in the official QGIS plugin repository.
 
 ## Features
 
@@ -24,15 +24,15 @@ Highlight an area of interest: select polygons, and everything around them fades
 
 ## Installation
 
-1. Download `mask-2.0.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+1. Download `mask-manager-2.0.1.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
 2. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
-It replaces the official Mask plugin if it is installed. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
+It is installed in the same folder as the original Mask plugin (`mask`), so it replaces it, and scripts that use `from mask import aeag_mask` keep working. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
 
 ## Usage
 
 1. Select one or several polygons in a layer.
-2. Click on the Mask button of the plugins toolbar. The first mask is prepared from the selection; use **+** to add others.
+2. Click on the Mask Manager button of the plugins toolbar. The first mask is prepared from the selection; use **+** to add others.
 3. Adjust the options, then click on *Apply*.
 
 The window can stay open while you select other polygons on the map. An asterisk marks the masks that have changes to apply. The arrow of the toolbar button has a shortcut, *Mask the selected polygons*, that uses your default options without opening the window.
