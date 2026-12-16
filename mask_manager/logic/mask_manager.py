@@ -9,6 +9,7 @@ import json
 
 from qgis.core import (
     QgsCoordinateTransform,
+    QgsFeatureRequest,
     QgsGeometry,
     QgsLayerTreeLayer,
     QgsProject,
@@ -80,20 +81,36 @@ def transform_geometries(geometries, source_crs, dest_crs):
     return geometries
 
 
+def is_polygon_layer(layer):
+    return (
+        isinstance(layer, QgsVectorLayer)
+        and layer.isValid()
+        and layer.geometryType() == QgsWkbTypes.GeometryType.PolygonGeometry
+    )
+
+
 def selected_polygon_count(layer):
-    if (
-        not isinstance(layer, QgsVectorLayer)
-        or layer.geometryType() != QgsWkbTypes.GeometryType.PolygonGeometry
-    ):
-        return 0
-    return layer.selectedFeatureCount()
+    return layer.selectedFeatureCount() if is_polygon_layer(layer) else 0
 
 
 def selected_polygons(layer):
     """(crs, geometries) of the selected polygons of a layer"""
     if not selected_polygon_count(layer):
         return None, []
-    geoms = [QgsGeometry(f.geometry()) for f in layer.selectedFeatures()]
+    return _polygons(layer, layer.getSelectedFeatures(_geometry_only()))
+
+
+def all_polygons(layer):
+    """(crs, geometries) of all the polygons of a layer"""
+    return _polygons(layer, layer.getFeatures(_geometry_only()))
+
+
+def _geometry_only():
+    return QgsFeatureRequest().setNoAttributes()
+
+
+def _polygons(layer, features):
+    geoms = [QgsGeometry(f.geometry()) for f in features]
     return layer.crs(), [g for g in geoms if not g.isNull()]
 
 
@@ -169,6 +186,16 @@ class MaskManager(QObject):
             self.update_snapshot()
 
     # -- access
+
+    def can_mask(self, layer):
+        """Whether a mask can be made from the polygons of this layer"""
+        return (
+            is_polygon_layer(layer)
+            # -1 if the number of features is unknown
+            and layer.featureCount() != 0
+            # a mask cannot be made from itself
+            and self.mask(layer.id()) is None
+        )
 
     def masks(self):
         return list(self._masks)

@@ -24,12 +24,12 @@ Please notify any issue or enhancement request [here](https://github.com/danzig6
 
 ### **How to use it ?**
 
-Select one or several polygons, then click on the toolbar button to open the *Masks* window. It lists the masks of the project: **+** adds one from the selection. The window can stay open while you select other polygons.
+Select one or several polygons, then click on the toolbar button to open the *Masks* window. It lists the masks of the project: **+** adds one from the selection or, if nothing is selected, from the whole active layer. The window can stay open while you select other polygons.
 
 For each mask you can change:
 
   - **Area**: polygons (replaced or extended by the selection) and buffer
-  - **Style**: with the symbol editor and the style library of QGIS, all the symbology options, or .qml files. Default is inverted polygon renderer + border shading
+  - **Style**: with the symbol editor and the style library of QGIS, all the symbology options, or .qml files. Default is an inverted polygon renderer with a plain white fill
   - **Labels**: layers whose labels are only shown inside the mask
   - **Advanced**: atlas, simplification, storage (project or any OGR file)
 
@@ -117,12 +117,12 @@ Merci de notifier tout problème ou demande d'évolution [ici](https://github.co
 
 ### **Comment l'utiliser ?**
 
-Sélectionnez un ou plusieurs polygones, puis cliquez sur le bouton de la barre d'outils pour ouvrir la fenêtre *Masques*. Elle liste les masques du projet : **+** en ajoute un à partir de la sélection. La fenêtre peut rester ouverte pendant que vous sélectionnez d'autres polygones.
+Sélectionnez un ou plusieurs polygones, puis cliquez sur le bouton de la barre d'outils pour ouvrir la fenêtre *Masques*. Elle liste les masques du projet : **+** en ajoute un à partir de la sélection ou, si rien n'est sélectionné, de toute la couche active. La fenêtre peut rester ouverte pendant que vous sélectionnez d'autres polygones.
 
 Pour chaque masque vous pouvez modifier :
 
   - **Emprise** : polygones (remplacés ou complétés par la sélection) et tampon
-  - **Style** : avec l'éditeur de symbole et la bibliothèque de styles de QGIS, toutes les options de symbologie, ou des fichiers .qml. Par défaut : polygone inversé avec bords flous
+  - **Style** : avec l'éditeur de symbole et la bibliothèque de styles de QGIS, toutes les options de symbologie, ou des fichiers .qml. Par défaut : polygone inversé avec un fond blanc uni
   - **Étiquettes** : couches dont les étiquettes ne sont affichées que dans le masque
   - **Avancé** : atlas, simplification, stockage (projet ou fichier OGR)
 

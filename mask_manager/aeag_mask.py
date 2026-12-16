@@ -31,11 +31,11 @@ from .logic.expressions import ExpressionFunctions
 from .logic.help import plugin_locale, show_help
 from .logic.mask_manager import (
     MaskManager,
-    selected_polygon_count,
     selected_polygons,
 )
 from .logic.mask_parameters import MaskParameters
 from .ui.mask_dialog import ICON, MaskDialog, show_mask
+from .ui.whole_layer import polygons_to_mask
 
 aeag_mask_instance = None
 
@@ -188,9 +188,8 @@ class aeag_mask(QObject):
     def update_actions(self, *_):
         layer = self.iface.activeLayer()
         self.act_quick.setEnabled(
-            layer is not None
-            and selected_polygon_count(layer) > 0
-            and self.manager.mask(layer.id()) is None
+            # without any selection, the whole layer can be used
+            self.manager.can_mask(layer)
         )
 
     def run(self, *_):
@@ -200,8 +199,17 @@ class aeag_mask(QObject):
         self.dialog.open_window()
 
     def quick_mask(self, *_):
+        crs, geometries, reason = polygons_to_mask(
+            self.manager, self.iface.activeLayer(), self.iface.mainWindow()
+        )
+        if not geometries:
+            if reason:
+                self.iface.messageBar().pushMessage(
+                    TITLE, reason, Qgis.MessageLevel.Info
+                )
+            return
         try:
-            self.do(new_mask=True)
+            self.do(crs, geometries, new_mask=True)
         except MaskError as e:
             self.iface.messageBar().pushMessage(
                 TITLE, str(e), Qgis.MessageLevel.Warning

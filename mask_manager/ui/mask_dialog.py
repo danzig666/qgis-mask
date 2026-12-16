@@ -20,7 +20,7 @@ from qgis.core import (
 )
 from qgis.gui import QgsDoubleSpinBox, QgsFileWidget, QgsMessageBar, QgsSpinBox
 from qgis.PyQt.QtCore import QSize, Qt
-from qgis.PyQt.QtGui import QIcon, QPixmap
+from qgis.PyQt.QtGui import QColor, QIcon, QPainter, QPixmap
 from qgis.PyQt.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -58,6 +58,7 @@ from ..logic.mask_manager import (
 )
 from ..logic.mask_parameters import MaskParameters
 from .style_widget import MaskStyleWidget
+from .whole_layer import polygons_to_mask
 from .window_state import WindowStateKeeper
 
 ICON = str(DIR_PLUGIN_ROOT / "resources" / "mask_icon.png")
@@ -131,7 +132,7 @@ class MaskDialog(QDialog):
 
         self.add_button = button(
             "/symbologyAdd.svg",
-            self.tr("Add a mask from the selected polygons"),
+            self.tr("Add a mask from the selected polygons or the whole layer"),
             self.add_from_selection,
         )
         self.duplicate_button = button(
@@ -172,7 +173,8 @@ class MaskDialog(QDialog):
         self.empty_label = QLabel(
             self.tr(
                 "Select one or several polygons on the map, then click on + to "
-                "create a mask.\n\nThis window can stay open in the meantime."
+                "create a mask. Without any selection, the whole active layer can be "
+                "used.\n\nThis window can stay open in the meantime."
             )
         )
         self.empty_label.setWordWrap(True)
@@ -411,7 +413,7 @@ class MaskDialog(QDialog):
         """Show the window, ready to edit a mask or to create the first one"""
         if not self.isVisible():
             self._reload()
-            if not self.drafts and self._selection()[1]:
+            if not self.drafts and self.manager.can_mask(self.iface.activeLayer()):
                 self.add_from_selection()
             self._select_active_mask()
         self.show()
@@ -490,8 +492,13 @@ class MaskDialog(QDialog):
         )
         symbol = style_tools.mask_symbol(draft.style_layer)
         if symbol is not None:
-            image = symbol.asImage(QSize(24, 24))
-            item.setIcon(QIcon(QPixmap.fromImage(image)))
+            pixmap = QPixmap.fromImage(symbol.asImage(QSize(24, 24)))
+            # a white mask would be invisible on a white list
+            painter = QPainter(pixmap)
+            painter.setPen(QColor(128, 128, 128))
+            painter.drawRect(0, 0, pixmap.width() - 1, pixmap.height() - 1)
+            painter.end()
+            item.setIcon(QIcon(pixmap))
         else:
             item.setIcon(QgsApplication.getThemeIcon("/propertyicons/symbology.svg"))
 
@@ -515,11 +522,14 @@ class MaskDialog(QDialog):
         self._fill_list(len(self.drafts) - 1)
 
     def add_from_selection(self, *_):
-        crs, geometries = self._selection()
+        crs, geometries, reason = polygons_to_mask(
+            self.manager,
+            self.iface.activeLayer(),
+            self if self.isVisible() else self.iface.mainWindow(),
+        )
         if not geometries:
-            self._show_error(
-                self.tr("Select at least one polygon in the active layer first.")
-            )
+            if reason:
+                self._show_error(reason)
             return
         parameters = MaskParameters.user_defaults()
         parameters.orig_geometry = geometries
@@ -707,8 +717,10 @@ class MaskDialog(QDialog):
         self.replace_button.setText(
             self.tr("Replace with the selection ({})").format(count)
         )
-        for widget in (self.replace_button, self.extend_button, self.add_button):
+        for widget in (self.replace_button, self.extend_button):
             widget.setEnabled(count > 0)
+        # without any selection, the whole layer can be used
+        self.add_button.setEnabled(self.manager.can_mask(layer))
         self.selection_label.setText(
             self.tr("Selection of the layer “{}”").format(layer.name())
             if count

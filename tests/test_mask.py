@@ -61,6 +61,8 @@ QCoreApplication.setOrganizationName("mask-tests")
 QCoreApplication.setApplicationName("mask-tests")
 app = QgsApplication([], True)
 app.initQgis()
+# the tests check some messages
+QgsSettings().setValue("locale/userLocale", "en")
 
 from mask_manager import aeag_mask as plugin_module  # noqa: E402
 from mask_manager import classFactory  # noqa: E402
@@ -410,6 +412,17 @@ class TestManager(MaskTestCase):
         with self.assertRaises(MaskError):
             self.create(parameters=params)
 
+    def test_builtin_style(self):
+        """Plain white, without outline"""
+        layer = self.create().layer
+        self.assertEqual(layer.renderer().type(), "invertedPolygonRenderer")
+        symbol = style_tools.mask_symbol(layer)
+        self.assertEqual(symbol.symbolLayerCount(), 1)
+        fill = symbol.symbolLayer(0)
+        self.assertEqual((fill.color().name(), fill.color().alpha()), ("#ffffff", 255))
+        self.assertEqual(fill.strokeStyle(), Qt.PenStyle.NoPen)
+        self.assertEqual((symbol.opacity(), layer.opacity()), (1, 1))
+
     def test_defaults(self):
         params = MaskParameters()
         params.buffer_units, params.do_buffer = 12.5, True
@@ -653,7 +666,6 @@ class TestDialog(MaskTestCase):
         dialog = self.open()
         self.assertEqual(dialog.pages.currentIndex(), 0)
         self.assertFalse(dialog.add_button.isEnabled())
-        self.assertFalse(self.plugin.act_quick.isEnabled())
 
         # the window stays open while polygons are selected
         self.select(layer, [1])
@@ -701,6 +713,59 @@ class TestDialog(MaskTestCase):
         PROJECT.removeMapLayer(second.layer_id)
         self.assertEqual(dialog.list.count(), 0)
         self.assertEqual(dialog.pages.currentIndex(), 0)
+
+    def test_whole_layer(self):
+        """Without any selection, offer to use the whole layer"""
+        layer = make_layer("l", [square(0, 0, 100), square(500, 0, 100)])
+        line = make_layer("line", [], kind="LineString")
+        empty = make_layer("empty", [])
+        canvas, quick = self.iface.canvas, self.plugin.act_quick
+        asked, answer = [], QMessageBox.StandardButton.No
+
+        def question(_parent, _title, text, *_args):
+            asked.append(text)
+            return answer
+
+        original, QMessageBox.question = QMessageBox.question, question
+        try:
+            # not suitable: never asked
+            for other in (line, empty, None):
+                canvas.setCurrentLayer(other)
+                self.assertFalse(quick.isEnabled())
+                dialog = self.open()
+                self.assertFalse(dialog.add_button.isEnabled())
+                dialog.reject()
+            self.assertEqual(asked, [])
+
+            # refused
+            canvas.setCurrentLayer(layer)
+            self.assertTrue(quick.isEnabled())
+            dialog = self.open()
+            self.assertEqual((len(asked), len(dialog.drafts)), (1, 0))
+            self.assertIn("“l”", asked[0])
+            self.assertTrue(dialog.add_button.isEnabled())
+
+            # accepted
+            answer = QMessageBox.StandardButton.Yes
+            dialog.add_button.click()
+            dialog.accept()
+            (mask,) = self.manager.masks()
+            self.assertEqual((len(asked), mask.geometry.area()), (2, 20000))
+            self.plugin.quick_mask()
+            self.assertEqual((len(asked), len(self.manager.masks())), (3, 2))
+
+            # masks exist: the window does not ask when it opens
+            self.open().reject()
+            # with a selection: no question
+            self.select(layer, [1])
+            self.plugin.quick_mask()
+            self.assertEqual(len(asked), 3)
+            self.assertEqual(self.manager.masks()[2].geometry.area(), 10000)
+            # a mask is not a suitable layer
+            canvas.setCurrentLayer(mask.layer)
+            self.assertFalse(quick.isEnabled())
+        finally:
+            QMessageBox.question = original
 
     def test_style(self):
         mask = self.create()

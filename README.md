@@ -2,7 +2,7 @@
 
 # Mask Manager, a QGIS plugin
 
-Highlight an area of interest: select polygons, and everything around them fades out. Labels can be limited to the same area.
+Highlight an area of interest: select polygons, and everything around them is covered by a mask. Labels can be limited to the same area.
 
 **[Download the latest release](https://github.com/danzig666/qgis-mask/releases/latest)** · QGIS 3.40 or later, including QGIS 4 · [En français](#en-français) · [Magyarul](#magyarul)
 
@@ -26,7 +26,7 @@ Highlight an area of interest: select polygons, and everything around them fades
 ## Installation
 
 1. Uninstall the original *Mask* plugin, or *Mask Manager* 2.1 or older, if you have it. Your projects and options are kept.
-2. Download `mask-manager-2.2.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+2. Download `mask-manager-2.3.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
 3. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
 Both plugins define the `in_mask()` function, so they must not be active at the same time. Scripts written for the original plugin have to use `from mask_manager import aeag_mask`.
@@ -36,7 +36,7 @@ Projects made with version 1.13 open normally, but once a mask is modified with 
 ## Usage
 
 1. Select one or several polygons in a layer.
-2. Click on the Mask Manager button of the plugins toolbar. The first mask is prepared from the selection; use **+** to add others.
+2. Click on the Mask Manager button of the plugins toolbar. The first mask is prepared from the selection; use **+** to add others. If nothing is selected, the plugin offers to use the whole active polygon layer.
 3. Adjust the options, then click on *Apply*.
 
 The window can stay open while you select other polygons on the map. An asterisk marks the masks that have changes to apply. The arrow of the toolbar button has a shortcut, *Mask the selected polygons*, that uses your default options without opening the window.
@@ -49,7 +49,7 @@ Name the mask, replace or extend its polygons with the current selection, and ad
 
 ### Style
 
-Click on the symbol to edit it, or pick one of your saved styles. The *Style* menu loads and saves `.qml` files, and the style of any polygon layer can be used.
+A new mask is plain white. Click on the symbol to edit it, or pick one of your saved styles. The *Style* menu loads and saves `.qml` files, and the style of any polygon layer can be used.
 
 ![Style tab](docs/static/screenshots/style.png)
 
@@ -67,7 +67,7 @@ Choose the layers whose labels are only shown inside the mask. If you already us
 
 ### Several masks
 
-Masks can be combined, for example a project area and a core zone. When several visible masks filter the same layer, show the labels inside at least one of them, or inside all of them.
+Masks can be combined, for example a project area and a core zone, here with some transparency. When several visible masks filter the same layer, show the labels inside at least one of them, or inside all of them.
 
 ![Two masks](docs/static/screenshots/two-masks.png)
 
@@ -111,7 +111,7 @@ Run the tests with the Python of QGIS, for instance on Windows:
 
 ## En français
 
-Mettez en valeur une zone d'intérêt : sélectionnez des polygones, et tout ce qui les entoure s'estompe. Les étiquettes peuvent être limitées à la même zone.
+Mettez en valeur une zone d'intérêt : sélectionnez des polygones, et un masque recouvre tout ce qui les entoure. Les étiquettes peuvent être limitées à la même zone.
 
 Un projet peut contenir plusieurs masques, chacun avec son emprise, son style et son filtre d'étiquettes. Un masque peut suivre l'entité courante d'un atlas. L'extension nécessite QGIS 3.40 ou plus récent, et son interface est traduite en français.
 
@@ -119,7 +119,7 @@ Pour l'installer, désinstallez d'abord l'extension *Mask* d'origine, téléchar
 
 ## Magyarul
 
-Emelje ki az érdeklődési területet: válasszon ki poligonokat, és minden elhalványul körülöttük. A címkék is korlátozhatók ugyanerre a területre.
+Emelje ki az érdeklődési területet: válasszon ki poligonokat, és maszk takar el mindent körülöttük. A címkék is korlátozhatók ugyanerre a területre.
 
 Egy projektben több maszk is lehet, mindegyik saját területtel, stílussal és címkeszűréssel. Egy maszk követheti az atlasz aktuális elemét. A bővítményhez QGIS 3.40 vagy újabb szükséges, a felülete és a súgója magyarul is elérhető.
 

@@ -53,17 +53,17 @@ in_mask(2154, 'Mask_cc0d2b12')</translation>
         <translation>Le masque enregistré est illisible. Vérifiez le nom du fichier, le format et l'extension.</translation>
     </message>
     <message>
-        <location filename="..\logic\mask_manager.py" line="51" />
+        <location filename="..\logic\mask_manager.py" line="52" />
         <source>The mask needs at least one polygon.</source>
         <translation>Le masque a besoin d'au moins un polygone.</translation>
     </message>
     <message>
-        <location filename="..\logic\mask_manager.py" line="59" />
+        <location filename="..\logic\mask_manager.py" line="60" />
         <source>The resulting mask is empty. Check the polygons and the buffer.</source>
         <translation>Le masque obtenu est vide. Vérifiez les polygones et le tampon.</translation>
     </message>
     <message>
-        <location filename="..\logic\mask_manager.py" line="76" />
+        <location filename="..\logic\mask_manager.py" line="77" />
         <source>Cannot transform the polygons to {}: {}</source>
         <translation>Impossible de transformer les polygones vers {} : {}</translation>
     </message>
@@ -82,304 +82,323 @@ in_mask(2154, 'Mask_cc0d2b12')</translation>
         <source>Cannot save this style: {}</source>
         <translation>Impossible d'enregistrer ce style : {}</translation>
     </message>
+    <message>
+        <location filename="..\ui\whole_layer.py" line="19" />
+        <source>Select polygons, or make a polygon layer active, first.</source>
+        <translation>Sélectionnez d'abord des polygones, ou activez une couche de polygones.</translation>
+    </message>
+    <message>
+        <location filename="..\ui\whole_layer.py" line="30" />
+        <source>Use the whole layer?</source>
+        <translation>Utiliser toute la couche ?</translation>
+    </message>
+    <message>
+        <location filename="..\ui\whole_layer.py" line="31" />
+        <source>No polygon is selected.
+
+Use the whole layer “{}” as mask? (number of polygons: {})</source>
+        <translation>Aucun polygone n'est sélectionné.
+
+Utiliser toute la couche « {} » comme masque ? (nombre de polygones : {})</translation>
+    </message>
+    <message>
+        <location filename="..\ui\whole_layer.py" line="43" />
+        <source>This layer does not contain any polygon.</source>
+        <translation>Cette couche ne contient aucun polygone.</translation>
+    </message>
 </context><context>
     <name>MaskDialog</name>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="99" />
+        <location filename="..\ui\mask_dialog.py" line="100" />
         <source>Masks</source>
         <translation>Masques</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="134" />
-        <source>Add a mask from the selected polygons</source>
-        <translation>Ajouter un masque à partir des polygones sélectionnés</translation>
+        <location filename="..\ui\mask_dialog.py" line="135" />
+        <source>Add a mask from the selected polygons or the whole layer</source>
+        <translation>Ajouter un masque à partir des polygones sélectionnés ou de toute la couche</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="139" />
+        <location filename="..\ui\mask_dialog.py" line="140" />
         <source>Duplicate this mask</source>
         <translation>Dupliquer ce masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="143" />
+        <location filename="..\ui\mask_dialog.py" line="144" />
         <source>Zoom to this mask</source>
         <translation>Zoomer sur ce masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="146" />
+        <location filename="..\ui\mask_dialog.py" line="147" />
         <source>Remove this mask</source>
         <translation>Supprimer ce masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="161" />
+        <location filename="..\ui\mask_dialog.py" line="162" />
         <source>Area</source>
         <translation>Emprise</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="163" />
+        <location filename="..\ui\mask_dialog.py" line="164" />
         <source>Style</source>
         <translation>Style</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="166" />
+        <location filename="..\ui\mask_dialog.py" line="167" />
         <source>Labels</source>
         <translation>Étiquettes</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="169" />
+        <location filename="..\ui\mask_dialog.py" line="170" />
         <source>Advanced</source>
         <translation>Avancé</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="173" />
-        <source>Select one or several polygons on the map, then click on + to create a mask.
+        <location filename="..\ui\mask_dialog.py" line="174" />
+        <source>Select one or several polygons on the map, then click on + to create a mask. Without any selection, the whole active layer can be used.
 
 This window can stay open in the meantime.</source>
-        <translation>Sélectionnez un ou plusieurs polygones sur la carte, puis cliquez sur + pour créer un masque.
+        <translation>Sélectionnez un ou plusieurs polygones sur la carte, puis cliquez sur + pour créer un masque. Sans sélection, toute la couche active peut être utilisée.
 
 Cette fenêtre peut rester ouverte pendant ce temps.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="204" />
+        <location filename="..\ui\mask_dialog.py" line="206" />
         <source>Defaults</source>
         <translation>Défauts</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="207" />
+        <location filename="..\ui\mask_dialog.py" line="209" />
         <source>Save these options as defaults</source>
         <translation>Enregistrer ces options par défaut</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="208" />
+        <location filename="..\ui\mask_dialog.py" line="210" />
         <source>Load the default options</source>
         <translation>Charger les options par défaut</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="209" />
+        <location filename="..\ui\mask_dialog.py" line="211" />
         <source>Forget my defaults</source>
         <translation>Oublier mes options par défaut</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="245" />
+        <location filename="..\ui\mask_dialog.py" line="247" />
         <source>Add the selection</source>
         <translation>Ajouter la sélection</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="251" />
+        <location filename="..\ui\mask_dialog.py" line="253" />
         <source>Polygons</source>
         <translation>Polygones</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="261" />
+        <location filename="..\ui\mask_dialog.py" line="263" />
         <source>Buffer</source>
         <translation>Tampon</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="268" />
+        <location filename="..\ui\mask_dialog.py" line="270" />
         <source>A negative distance shrinks the mask area</source>
         <translation>Une distance négative réduit l'emprise du masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="275" />
+        <location filename="..\ui\mask_dialog.py" line="277" />
         <source>Number of segments used to draw a quarter of circle</source>
         <translation>Nombre de segments pour dessiner un quart de cercle</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="279" />
+        <location filename="..\ui\mask_dialog.py" line="281" />
         <source>Distance</source>
         <translation>Distance</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="280" />
+        <location filename="..\ui\mask_dialog.py" line="282" />
         <source>Segments</source>
         <translation>Segments</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="285" />
+        <location filename="..\ui\mask_dialog.py" line="287" />
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="299" />
+        <location filename="..\ui\mask_dialog.py" line="301" />
         <source>Only show the labels of these layers inside the mask:</source>
         <translation>N'afficher les étiquettes de ces couches qu'à l'intérieur du masque :</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="304" />
+        <location filename="..\ui\mask_dialog.py" line="306" />
         <source>Select all</source>
         <translation>Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="306" />
+        <location filename="..\ui\mask_dialog.py" line="308" />
         <source>Unselect all</source>
         <translation>Tout désélectionner</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="316" />
+        <location filename="..\ui\mask_dialog.py" line="318" />
         <source>if they intersect the mask area (exact, slower)</source>
         <translation>s'ils croisent l'emprise du masque (exact, plus lent)</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="317" />
+        <location filename="..\ui\mask_dialog.py" line="319" />
         <source>if their centroid is inside</source>
         <translation>si leur centroïde est à l'intérieur</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="318" />
+        <location filename="..\ui\mask_dialog.py" line="320" />
         <source>if a point on their surface is inside</source>
         <translation>si un point de leur surface est à l'intérieur</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="324" />
+        <location filename="..\ui\mask_dialog.py" line="326" />
         <source>if they intersect the mask area</source>
         <translation>si elles croisent l'emprise du masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="325" />
+        <location filename="..\ui\mask_dialog.py" line="327" />
         <source>if they are entirely inside</source>
         <translation>si elles sont entièrement à l'intérieur</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="329" />
+        <location filename="..\ui\mask_dialog.py" line="331" />
         <source>inside at least one of them</source>
         <translation>à l'intérieur d'au moins l'un d'eux</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="330" />
+        <location filename="..\ui\mask_dialog.py" line="332" />
         <source>inside all of them</source>
         <translation>à l'intérieur de tous</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="332" />
+        <location filename="..\ui\mask_dialog.py" line="334" />
         <source>Used when the labels of a layer are filtered by several visible masks. This option is common to all the masks of the project.</source>
         <translation>Utilisé lorsque les étiquettes d'une couche sont filtrées par plusieurs masques visibles. Cette option est commune à tous les masques du projet.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="344" />
+        <location filename="..\ui\mask_dialog.py" line="346" />
         <source>Show polygon labels</source>
         <translation>Afficher les étiquettes des polygones</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="345" />
+        <location filename="..\ui\mask_dialog.py" line="347" />
         <source>Show line labels</source>
         <translation>Afficher les étiquettes des lignes</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="346" />
+        <location filename="..\ui\mask_dialog.py" line="348" />
         <source>With several masks, show labels</source>
         <translation>Avec plusieurs masques, afficher les étiquettes</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="357" />
+        <location filename="..\ui\mask_dialog.py" line="359" />
         <source>Save the mask layer to a file</source>
         <translation>Enregistrer la couche du masque dans un fichier</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="360" />
+        <location filename="..\ui\mask_dialog.py" line="362" />
         <source>By default the mask is stored in the project</source>
         <translation>Par défaut, le masque est stocké dans le projet</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="372" />
+        <location filename="..\ui\mask_dialog.py" line="374" />
         <source>Save the mask layer as</source>
         <translation>Enregistrer la couche du masque sous</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="377" />
+        <location filename="..\ui\mask_dialog.py" line="379" />
         <source>On-the-fly simplification</source>
         <translation>Simplification à la volée</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="380" />
+        <location filename="..\ui\mask_dialog.py" line="382" />
         <source>Simplify the mask geometry used in expressions (in_mask, $mask_geometry). The displayed mask is not modified.</source>
         <translation>Simplifie la géométrie du masque utilisée dans les expressions (in_mask, $mask_geometry). Le masque affiché n'est pas modifié.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="390" />
+        <location filename="..\ui\mask_dialog.py" line="392" />
         <source>pixels</source>
         <translation>pixels</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="393" />
+        <location filename="..\ui\mask_dialog.py" line="395" />
         <source>Tolerance</source>
         <translation>Tolérance</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="396" />
+        <location filename="..\ui\mask_dialog.py" line="398" />
         <source>Follow the current feature of the layout atlases</source>
         <translation>Suivre l'entité courante des atlas de mise en page</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="489" />
+        <location filename="..\ui\mask_dialog.py" line="491" />
         <source>Not created yet</source>
         <translation>Pas encore créé</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="521" />
-        <source>Select at least one polygon in the active layer first.</source>
-        <translation>Sélectionnez d'abord au moins un polygone dans la couche active.</translation>
-    </message>
-    <message>
-        <location filename="..\ui\mask_dialog.py" line="530" />
+        <location filename="..\ui\mask_dialog.py" line="535" />
         <source>Mask</source>
         <translation>Masque</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="557" />
+        <location filename="..\ui\mask_dialog.py" line="562" />
         <source>“{}” will be removed from the project when you apply.</source>
         <translation>« {} » sera supprimé du projet lorsque vous appliquerez.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="672" />
+        <location filename="..\ui\mask_dialog.py" line="677" />
         <source>Polygons: {}</source>
         <translation>Polygones : {}</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="708" />
+        <location filename="..\ui\mask_dialog.py" line="713" />
         <source>Replace with the selection ({})</source>
         <translation>Remplacer par la sélection ({})</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="713" />
+        <location filename="..\ui\mask_dialog.py" line="720" />
         <source>Selection of the layer “{}”</source>
         <translation>Sélection de la couche « {} »</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="715" />
+        <location filename="..\ui\mask_dialog.py" line="722" />
         <source>Select polygons on the map to change the mask area.</source>
         <translation>Sélectionnez des polygones sur la carte pour modifier l'emprise du masque.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="741" />
+        <location filename="..\ui\mask_dialog.py" line="748" />
         <source>These options will be used for the next masks.</source>
         <translation>Ces options seront utilisées pour les prochains masques.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="762" />
+        <location filename="..\ui\mask_dialog.py" line="769" />
         <source>The next masks will use the options of the plugin.</source>
         <translation>Les prochains masques utiliseront les options de l'extension.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="778" />
+        <location filename="..\ui\mask_dialog.py" line="785" />
         <source>Choose a file where to save the mask.</source>
         <translation>Choisissez un fichier où enregistrer le masque.</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="787" />
+        <location filename="..\ui\mask_dialog.py" line="794" />
         <source>Replace file</source>
         <translation>Remplacer le fichier</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="788" />
+        <location filename="..\ui\mask_dialog.py" line="795" />
         <source>{} already exists. Do you want to replace it?</source>
         <translation>{} existe déjà. Voulez-vous le remplacer ?</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="812" />
+        <location filename="..\ui\mask_dialog.py" line="819" />
         <source>Rendering simplification</source>
         <translation>Simplification du rendu</translation>
     </message>
     <message>
-        <location filename="..\ui\mask_dialog.py" line="813" />
+        <location filename="..\ui\mask_dialog.py" line="820" />
         <source>The exact label filter needs the real geometries, but these layers are simplified when they are drawn:
 
 {}
@@ -561,17 +580,17 @@ mask_geometry('Mask_cc0d2b12')</translation>
         <translation>Les options de {} ont été enregistrées par une ancienne version et sont illisibles. L'emprise a été conservée, vérifiez les autres options.</translation>
     </message>
     <message>
-        <location filename="..\aeag_mask.py" line="219" />
+        <location filename="..\aeag_mask.py" line="227" />
         <source>Mask</source>
         <translation>Masque</translation>
     </message>
     <message>
-        <location filename="..\aeag_mask.py" line="233" />
+        <location filename="..\aeag_mask.py" line="241" />
         <source>{} is not the id of a mask layer.</source>
         <translation>{} n'est pas l'identifiant d'une couche de masque.</translation>
     </message>
     <message>
-        <location filename="..\aeag_mask.py" line="255" />
+        <location filename="..\aeag_mask.py" line="263" />
         <source>Select at least one polygon in the active layer first.</source>
         <translation>Sélectionnez d'abord au moins un polygone dans la couche active.</translation>
     </message>
