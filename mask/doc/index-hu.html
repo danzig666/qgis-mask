@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Mask Manager</title>
+<style>body{font-family:sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5}code{background:#eee;padding:0 .2em}</style>
+</head>
+<body>
+<h1>Mask Manager</h1>
+<h2>Maszk létrehozása</h2>
+<ol>
+<li>Válasszon ki egy vagy több poligont egy rétegen.</li>
+<li>Az eszköztár gombjával nyissa meg a <i>Maszkok</i> ablakot. Ha a projektben már vannak maszkok, kattintson a <b>+</b> gombra.</li>
+<li>Adja meg a beállításokat, majd kattintson az <i>Alkalmaz</i> gombra.</li>
+</ol>
+<p>Az eszköztár gombja melletti nyílból elérhető a <i>Maszk a kiválasztott poligonok köré</i> parancs, amely az ablak megnyitása nélkül, az alapértékekkel készíti el a maszkot.</p>
+<p>Az ablak nyitva maradhat, amíg más poligonokat választ ki. A csillag azokat a maszkokat jelöli, amelyeknek még nem alkalmazott módosításai vannak.</p>
+<h2>Beállítások</h2>
+<ul>
+<li><b>Terület</b>: a maszk poligonjainak cseréje vagy bővítése a kiválasztással, valamint övezet megadása (a maszk réteg mértékegységében, amely az érték mellett látható).</li>
+<li><b>Stílus</b>: kattintson a szimbólumra a szerkesztéséhez, vagy válasszon a mentett stílusok közül. A <i>Minden jelrendszer beállítás</i> ugyanazt az oldalt nyitja meg, mint a réteg tulajdonságai. A <i>Stílus</i> menüvel .qml fájlok tölthetők be és menthetők: bármely poligon réteg stílusa használható. A maszk egyben szokásos réteg is, ezért a Rétegstílus panelen is szerkeszthető.</li>
+<li><b>Címkék</b>: azok a rétegek, amelyeknek a címkéi csak a maszkon belül jelennek meg. A bővítmény a réteg <i>Címke megjelenítése</i> tulajdonságát használja; ha ott már van saját kifejezése, az megmarad.</li>
+<li><b>Speciális</b>: atlasz, a kifejezésekben használt geometria egyszerűsítése, mentés fájlba.</li>
+</ul>
+<h2>Több maszk</h2>
+<p>Ha egy réteg címkéit több látható maszk is szűri, a Címkék lapon választható ki, hogy a címkék legalább az egyik maszkon belül, vagy csak mindegyiken belül jelenjenek meg. A nem látható maszkok nem számítanak.</p>
+<h2>Kifejezések</h2>
+<ul>
+<li><code>in_mask(0)</code>: a látható maszkokon belül van-e az elem? Az argumentum az elem EPSG kódja, 0 esetén a rétegéé.</li>
+<li><code>in_mask(0, 'maszk_réteg_azonosító')</code>: ugyanez a megadott maszkokra.</li>
+<li><code>$mask_geometry</code>, <code>mask_geometry('maszk_réteg_azonosító')</code>: a maszk geometriája, a saját koordináta-rendszerében.</li>
+</ul>
+<p>A maszkokat a rétegük azonosítója azonosítja, amely a maszkok listájának buboréksúgójában látható. Szabadon átnevezhetők.</p>
+<p><a href="en/tips.html">A jelmagyarázat szűrése a maszkkal</a> (angolul) - <a href="https://github.com/danzig666/qgis-mask">A bővítmény oldala</a></p>
+</body>
+</html>

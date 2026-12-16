@@ -4,7 +4,7 @@
 
 Highlight an area of interest: select polygons, and everything around them fades out. Labels can be limited to the same area.
 
-**[Download the latest release](https://github.com/danzig666/qgis-mask/releases/latest)** · QGIS 3.40 or later, including QGIS 4 · [En français](#en-français)
+**[Download the latest release](https://github.com/danzig666/qgis-mask/releases/latest)** · QGIS 3.40 or later, including QGIS 4 · [En français](#en-français) · [Magyarul](#magyarul)
 
 | Select polygons | Get a mask |
 | --- | --- |
@@ -21,10 +21,11 @@ Highlight an area of interest: select polygons, and everything around them fades
 - **Buffer** around the selected polygons
 - **Storage** in the project, or in a file (GeoPackage, Shapefile…)
 - **Expressions and Python API** for advanced uses
+- Interface in English, French and Hungarian
 
 ## Installation
 
-1. Download `mask-manager-2.0.2.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+1. Download `mask-manager-2.1.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
 2. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
 It is installed in the same folder as the original Mask plugin (`mask`), so it replaces it, and scripts that use `from mask import aeag_mask` keep working. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
@@ -112,6 +113,14 @@ Mettez en valeur une zone d'intérêt : sélectionnez des polygones, et tout ce 
 Un projet peut contenir plusieurs masques, chacun avec son emprise, son style et son filtre d'étiquettes. Un masque peut suivre l'entité courante d'un atlas. L'extension nécessite QGIS 3.40 ou plus récent, et son interface est traduite en français.
 
 Pour l'installer, téléchargez le fichier zip de la [dernière version](https://github.com/danzig666/qgis-mask/releases/latest), puis utilisez *Installer depuis un ZIP* dans le gestionnaire d'extensions. Le mode d'emploi se trouve dans la [documentation](docs/index.md#en-français).
+
+## Magyarul
+
+Emelje ki az érdeklődési területet: válasszon ki poligonokat, és minden elhalványul körülöttük. A címkék is korlátozhatók ugyanerre a területre.
+
+Egy projektben több maszk is lehet, mindegyik saját területtel, stílussal és címkeszűréssel. Egy maszk követheti az atlasz aktuális elemét. A bővítményhez QGIS 3.40 vagy újabb szükséges, a felülete és a súgója magyarul is elérhető.
+
+Telepítéshez töltse le a [legújabb kiadás](https://github.com/danzig666/qgis-mask/releases/latest) zip fájlját, majd a bővítménykezelőben válassza a *Telepítés ZIP-ből* lehetőséget.
 
 ## Credits
 
