@@ -24,18 +24,26 @@ Please notify any issue or enhancement request [here](https://github.com/aeag/ma
 
 ### **How to use it ?**
 
-When one or more objects are selected, activating the plugin generates a new layer containing a "mask" geometry.
+Select one or several polygons, then click on the toolbar button to open the *Masks* window. It lists the masks of the project: **+** adds one from the selection. The window can stay open while you select other polygons.
 
-Then you can modifies the mask layer properties:
+For each mask you can change:
 
-  - style options (default is inverted polygon renderer + border shading)
-  - buffer around mask
-  - filter labels of features falling outside area of interest (achieved by a `in_mask(SRID)` function filter on labeling placement options)
-  choose mask layer format (Memory or any OGR datasource)
+  - **Area**: polygons (replaced or extended by the selection) and buffer
+  - **Style**: with the symbol editor and the style library of QGIS, all the symbology options, or .qml files. Default is inverted polygon renderer + border shading
+  - **Labels**: layers whose labels are only shown inside the mask
+  - **Advanced**: atlas, simplification, storage (project or any OGR file)
+
+Masks are identified by the id of their layer, so they can be renamed freely.
 
 ### **Mask and labels**
 
-The configuration interface allows you to fine-tune the filtering of the labels, by adding for you the expression `in_mask()` in the property 'show label' of the corresponding layers.
+The configuration interface allows you to fine-tune the filtering of the labels, by adding for you the expression `in_mask()` in the property 'show label' of the corresponding layers. An expression that was already there is kept.
+
+- `in_mask(2154)`: inside the visible masks. The argument is the EPSG code of the features, 0 for the one of their layer
+- `in_mask(2154, 'Mask_cc0d2b12')`: inside the masks with these layer ids
+- `$mask_geometry`, `mask_geometry('Mask_cc0d2b12')`: geometry of the visible masks, or of the given ones
+
+When several visible masks filter the same layer, an option of the labels tab shows the labels inside at least one of them (default) or inside all of them.
 
 Labels will be filtered according to whether the geometry is contained within or crosses the mask.
 
@@ -61,11 +69,9 @@ Mask activated, only the interection will be used, otherwise the original geomet
 ### **Mask and Atlas generation**
 
 When a mask is defined, the cover layer used by atlas (cf. layouts) uses it, the geometry of the mask then takes the form of the current entity.
-Warning: It can be confusing when you close the 'layout' window.
+Its own area is restored when the atlas preview is turned off, or when the layout window is closed. Each mask has an option to follow the atlas or not.
 
 Remember to define extent 'controlled by the atlas', on the map object.
-
-Warning: when creating a layout, the mask is not synchronized with atlas. It will be during the following openings.
 
 ![tuto-atlas](https://raw.githubusercontent.com/aeag/mask/master/docs/static/mask-atlas.gif)
 
@@ -77,7 +83,7 @@ You can trigger the creation of masks from the python console, or from a other p
 ```python
 # import plugin
 from mask import aeag_mask
-# Classic call : mask the selected features
+# Classic call (updates the first mask of the project if there is one) : mask the selected features
 aeag_mask.do()
 
 # advanced call : custom geometry
@@ -86,7 +92,9 @@ sr.createFromSrid(2154)
 geom = QgsGeometry.fromWkt("POLYGON((356419 6120047, 1051423 6120047, 1051423 6595985, 356419 6595985, 356419 6120047))")
 aeag_mask.do(sr, { geom }, "MyMask")
 
-# or with parameter keep_layer=True to keep previous layer id (map theme use case).
+# update a given mask, or create another one
+layer = aeag_mask.do(sr, [geom], "MyMask", new_mask=True)
+aeag_mask.do(sr, [geom], layer_id=layer.id())
 ```
 
 ### **An alternative, to combine mask and Atlas without plugin (3.x)**
@@ -109,17 +117,26 @@ Merci de notifier tout problème ou demande d'évolution [ici](https://github.co
 
 ### **Comment l'utiliser ?**
 
-Lorsqu'un ou plusieurs polygones sont sélectionnés, l'activation du masque est rendue possible (l'icône s'active), pour créer une nouvelle couche de masque.
+Sélectionnez un ou plusieurs polygones, puis cliquez sur le bouton de la barre d'outils pour ouvrir la fenêtre *Masques*. Elle liste les masques du projet : **+** en ajoute un à partir de la sélection. La fenêtre peut rester ouverte pendant que vous sélectionnez d'autres polygones.
 
-Vous pouvez alors modifier les propriétés du masque :
-  - options de style (par défaut: polygone inversé avec bords flous)
-  - tampon autour du masque
-  - filtre des étiquettes pour les entités qui sont à l'intérieur de la zone (avec la fonction filtre booléenne `in_mask(SRID)` sur les options de positionnement des étiquettes)
-  - choix du format de la couche de masque (couche mémoire ou OGR)
+Pour chaque masque vous pouvez modifier :
+
+  - **Emprise** : polygones (remplacés ou complétés par la sélection) et tampon
+  - **Style** : avec l'éditeur de symbole et la bibliothèque de styles de QGIS, toutes les options de symbologie, ou des fichiers .qml. Par défaut : polygone inversé avec bords flous
+  - **Étiquettes** : couches dont les étiquettes ne sont affichées que dans le masque
+  - **Avancé** : atlas, simplification, stockage (projet ou fichier OGR)
+
+Les masques sont identifiés par l'identifiant de leur couche, ils peuvent donc être renommés librement.
 
 ### **Le masque et les étiquettes**
 
-L'interface de configuration vous permet de régler finement le filtrage des étiquettes, en ajoutant pour vous l'expression `in_mask()` dans la propriété 'montrer l'étiquette' des couches correspondantes.
+L'interface de configuration vous permet de régler finement le filtrage des étiquettes, en ajoutant pour vous l'expression `in_mask()` dans la propriété 'montrer l'étiquette' des couches correspondantes. Une expression déjà présente est conservée.
+
+- `in_mask(2154)` : à l'intérieur des masques visibles. L'argument est le code EPSG des entités, 0 pour celui de leur couche
+- `in_mask(2154, 'Mask_cc0d2b12')` : à l'intérieur des masques ayant ces identifiants de couche
+- `$mask_geometry`, `mask_geometry('Mask_cc0d2b12')` : géométrie des masques visibles, ou de ceux indiqués
+
+Lorsque plusieurs masques visibles filtrent la même couche, une option affiche les étiquettes à l'intérieur d'au moins l'un d'eux (par défaut) ou de tous.
 
 Les étiquettes vont être filtrés selon que la géométrie est contenue ou croise le masque.
 
@@ -145,17 +162,15 @@ Masque activé, seule l'interection sera exploitée, la géométrie originale se
 ### **Le masque et la production d'atlas**
 
 Lorsqu'un masque est défini, la couche de couverture exploitée par l'atlas (cf. les mises en page) exploite celui-ci, la géométrie du masque prend alors la forme de l'entité courante.  
-Attention : Cela peut être déroutant lorsque vous fermez la fenêtre 'mise en page'.
+Son emprise est rétablie lorsque l'aperçu de l'atlas est désactivé ou que la mise en page est fermée. Chaque masque a une option pour suivre ou non l'atlas.
 
 Pensez à définir une emprise 'contrôlée par l'atlas', au niveau de l'objet carte.
-
-Attention : à la création d'une mise en page, le masque n'est pas synchronisé avec l'atlas. Il le sera lors des ouvertures suivantes.
 
 ![tuto-atlas](https://raw.githubusercontent.com/aeag/mask/master/docs/static/mask-atlas.gif)
 
 ### **Usage avancé**
 
-La création d'un masque peut s'effectuer par un appel à la fonction `do_mask()`, de sorte que la génération de masque peut être pilotée par d'autres plugins.
+La création d'un masque peut s'effectuer par un appel à la fonction `do()`, de sorte que la génération de masque peut être pilotée par d'autres plugins.
 
 ```python
 # import du plugin
@@ -169,8 +184,9 @@ sr.createFromSrid(2154)
 geom = QgsGeometry.fromWkt("POLYGON((356419 6120047, 1051423 6120047, 1051423 6595985, 356419 6595985, 356419 6120047))")
 aeag_mask.do(sr, { geom }, "MyMask")
 
-# avec le paramètre keep_layer=True pour conserver l'identifiant du masque précédent (peut ainsi persister avec l'utilisation de thème de carte)
-
+# mettre à jour un masque donné, ou en créer un autre
+layer = aeag_mask.do(sr, [geom], "MyMask", new_mask=True)
+aeag_mask.do(sr, [geom], layer_id=layer.id())
 ```
 
 ### **Une alternative, pour utiliser le masque avec un atlas, sans ce plugin**

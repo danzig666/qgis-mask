@@ -2,12 +2,12 @@
 
 [general]
 name=Mask
-qgisMinimumVersion=4.0
+qgisMinimumVersion=3.40
 qgisMaximumVersion=4.98
 
 description=Help to create mask, filter labels in it
 description[fr]=Aide à la création de masque, filtrage d'étiquette
-version=1.13.1-dev
+version=2.0.0
 supportsQt6=True
 # end of mandatory metadata
 
@@ -16,6 +16,15 @@ about=This plugin allows user to quickly transform a polygon selection into a ma
 about[fr]=Cette extension permet de générer un masque à partir d'une sélection de polygones. Le plugin permet également de filtrer l'étiquetage uniquement pour les objets à l'intérieur de ce masque.
 # Uncomment the following line and add your changelog entries:
 changelog=
+    2.0.0 : Several masks in a project, identified by their layer id. New resizable window that can stay open while polygons are selected, and remembers its position for each monitor configuration
+    - Style edited with the standard QGIS widgets: symbol button, style library, full symbology options, QML files
+    - New icon
+    - in_mask() accepts the ids of the masks to use, new function mask_geometry(). Faster label filtering
+    - The "Show label" expression of the user is kept and restored, nested labeling rules are supported
+    - Saving to an existing GeoPackage does not delete its other layers any more, the mask layer keeps its id when its storage changes
+    - Atlas: coordinate systems are taken into account, maps added after the layout too, the mask is restored when the preview ends
+    - Fix updates from a layer with another coordinate system, loading the defaults on an existing mask, custom coordinate systems
+    - The map is not zoomed any more when a project is opened
     1.13.0 : removal of the pickle library & fix #163 thanks to https://github.com/jmonticolo
     1.12.0 : QGis 4.0
     1.11.0 : support Qt6
@@ -56,7 +65,7 @@ tags=mask, ROI, filter labels, étiquettes, masque, zone d'intérêt
 homepage=https://github.com/aeag/mask
 tracker=https://github.com/aeag/mask/issues
 repository=https://github.com/aeag/mask
-icon=resources/aeag_mask.png
+icon=resources/mask_icon.png
 # experimental flag
 experimental=True
 

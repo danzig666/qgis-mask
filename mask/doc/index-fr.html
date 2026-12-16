@@ -1,16 +1,36 @@
 <!doctype html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
-    <title>Mask QGis Plugin - Redirecting...</title>
-    <script>var anchor = window.location.hash.substr(1); location.href = "http://aeag.github.io/mask"</script>
+<meta charset="utf-8">
+<title>Masque</title>
+<style>body{font-family:sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5}code{background:#eee;padding:0 .2em}</style>
 </head>
-
 <body>
-
-    <p>Redirection en cours vers la <a href=""http://aeag.github.io/mask"">documentation en ligne...</a></p>
-
+<h1>Masque</h1>
+<h2>Créer un masque</h2>
+<ol>
+<li>Sélectionnez un ou plusieurs polygones d'une couche.</li>
+<li>Cliquez sur le bouton de la barre d'outils pour ouvrir la fenêtre <i>Masques</i>, puis sur <b>+</b> si le projet contient déjà des masques.</li>
+<li>Réglez les options et cliquez sur <i>Appliquer</i>.</li>
+</ol>
+<p>La flèche du bouton donne accès à <i>Masquer autour des polygones sélectionnés</i>, qui utilise vos options par défaut sans ouvrir la fenêtre.</p>
+<p>La fenêtre peut rester ouverte pendant que vous sélectionnez d'autres polygones. Un astérisque signale les masques dont les modifications ne sont pas encore appliquées.</p>
+<h2>Options</h2>
+<ul>
+<li><b>Emprise</b> : remplacer ou étendre le masque avec les polygones sélectionnés, ajouter un tampon (dans l'unité de la couche du masque, affichée à côté de la valeur).</li>
+<li><b>Style</b> : cliquez sur le symbole pour le modifier, ou choisissez-en un dans votre bibliothèque de styles. <i>Toutes les options de symbologie</i> ouvre la même page que les propriétés de la couche. Le menu <i>Style</i> charge et enregistre des fichiers .qml : le style de toute couche de polygones convient.</li>
+<li><b>Étiquettes</b> : les couches dont les étiquettes ne sont affichées que dans le masque. Le plugin utilise la propriété <i>Montrer l'étiquette</i> de la couche ; si vous l'utilisez déjà, votre expression est conservée.</li>
+<li><b>Avancé</b> : atlas, simplification de la géométrie utilisée dans les expressions, enregistrement dans un fichier.</li>
+</ul>
+<h2>Plusieurs masques</h2>
+<p>Lorsque les étiquettes d'une couche sont filtrées par plusieurs masques visibles, l'onglet des étiquettes permet de choisir entre les étiquettes à l'intérieur d'au moins l'un d'eux ou de tous. Les masques non visibles sont ignorés.</p>
+<h2>Expressions</h2>
+<ul>
+<li><code>in_mask(0)</code> : l'entité est-elle dans les masques visibles ? L'argument est le code EPSG de l'entité, 0 pour celui de sa couche.</li>
+<li><code>in_mask(0, 'id_couche_masque')</code> : de même pour les masques indiqués.</li>
+<li><code>$mask_geometry</code>, <code>mask_geometry('id_couche_masque')</code> : géométrie du masque, dans son propre système de coordonnées.</li>
+</ul>
+<p>Les masques sont identifiés par l'identifiant de leur couche, affiché dans l'infobulle de la liste des masques. Ils peuvent être renommés librement.</p>
+<p><a href="fr/tips.html">Comment filtrer la légende avec le masque</a> - <a href="https://aeag.github.io/mask/">Documentation en ligne</a> (versions précédentes)</p>
 </body>
-
 </html>

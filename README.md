@@ -1,37 +1,122 @@
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Flake8](https://img.shields.io/badge/flake8-enabled-yellowgreen)](https://flake8.pycqa.org/)
-[![documentation badge](https://img.shields.io/badge/documentation-autobuilt%20with%20Sphinx-blue)](http://aeag.github.io/mask)
+<p align="center"><img src="docs/static/mask_icon.png" width="128" alt="Mask icon"></p>
 
+# Mask, a QGIS plugin
 
-## Mask :gb:
+Highlight an area of interest: select polygons, and everything around them fades out. Labels can be limited to the same area.
 
-This is a QGIS (qgis.org) python extension, allowing a user to quickly transform a polygon selection into a map masking layer or a region of interest, following symbology choice.
+**[Download the latest release](https://github.com/danzig666/qgis-mask/releases/latest)** · QGIS 3.40 or later, including QGIS 4 · [En français](#en-français)
 
-The plugin allows also to spatially filter labeling of other layer, so that labels will only appear in the Region of Interest.
+| Select polygons | Get a mask |
+| --- | --- |
+| ![Selected polygons](docs/static/screenshots/selection.png) | ![The resulting mask](docs/static/screenshots/result.png) |
 
-If the plugin is loaded, and if a mask has been defined, It will automatically be applied to Atlas - batch map printing- use case.
+> This repository is a fork of [aeag/mask](https://github.com/aeag/mask), the original plugin. Version 2.0.0 is published here only, not in the official QGIS plugin repository.
 
-This plugin requires QGIS >= 3.4
+## Features
 
-Contributors : Hugo Mercier (Oslandia - https://github.com/mhugo), Xavier Culos (Agence de l'eau Adour-Garonne - https://github.com/xcaeag), Régis Haubourg (Oslandia - https://github.com/haubourg) Funded by Agence de l'eau Adour Garonne eau-adour-garonne.fr https://github.com/aeag
+- **Several masks in a project**, each with its own area, style and label filter
+- **Standard QGIS styling**: symbol editor, saved styles, full symbology options, `.qml` files
+- **Label filtering**: only show the labels that are inside the mask
+- **Atlas support**: a mask can follow the current feature of a layout atlas
+- **Buffer** around the selected polygons
+- **Storage** in the project, or in a file (GeoPackage, Shapefile…)
+- **Expressions and Python API** for advanced uses
 
-This program is free software ; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation ; either version 2 of the License, or (at your option) any later version.  
+## Installation
 
-:book: Whole documentation is available just here: <http://aeag.github.io/mask/>
+1. Download `mask-2.0.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+2. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
-## Mask :fr:
+It replaces the official Mask plugin if it is installed. Projects made with version 1.13 open normally, but once a mask is modified with version 2, older versions cannot read it any more.
 
-Un plugin QGIS (qgis.org), permettant de transformer la sélection de polygone en une couche 'masque', polygone inversé.
+## Usage
 
-Le filtrage des étiquettes présentent dans cette région est facilité.
+1. Select one or several polygons in a layer.
+2. Click on the Mask button of the plugins toolbar. The first mask is prepared from the selection; use **+** to add others.
+3. Adjust the options, then click on *Apply*.
 
-Lorqu'un masque est défini, il sera appliqué (synchronisé) avec l'utilisation de l'atlas de vos mises en page.
+The window can stay open while you select other polygons on the map. An asterisk marks the masks that have changes to apply. The arrow of the toolbar button has a shortcut, *Mask the selected polygons*, that uses your default options without opening the window.
 
-Ce plugin nécessite une version de QGIS >= 3.4
+### Area
 
-Les contributeurs : Hugo Mercier (Oslandia - https://github.com/mhugo), Xavier Culos (Agence de l'eau Adour-Garonne - https://github.com/xcaeag), Régis Haubourg (https://github.com/haubourg)
+Name the mask, replace or extend its polygons with the current selection, and add a buffer. A negative distance shrinks the area.
 
-Financement Agence de l'eau Adour Garonne eau-adour-garonne.fr https://github.com/aeag
+![Area tab](docs/static/screenshots/area.png)
 
-:book: La documentation plus complète ici: <http://aeag.github.io/mask/#en-francais>
+### Style
+
+Click on the symbol to edit it, or pick one of your saved styles. The *Style* menu loads and saves `.qml` files, and the style of any polygon layer can be used.
+
+![Style tab](docs/static/screenshots/style.png)
+
+*All symbology options* opens the same page as the layer properties:
+
+![Symbology options](docs/static/screenshots/symbology.png)
+
+A mask is also a regular layer: the layer styling panel works too.
+
+### Labels
+
+Choose the layers whose labels are only shown inside the mask. If you already use the *Show label* property of a layer, your expression is kept.
+
+![Labels tab](docs/static/screenshots/labels.png)
+
+### Several masks
+
+Masks can be combined, for example a project area and a core zone. When several visible masks filter the same layer, show the labels inside at least one of them, or inside all of them.
+
+![Two masks](docs/static/screenshots/two-masks.png)
+
+## Expressions
+
+| Expression | Result |
+| --- | --- |
+| `in_mask(0)` | Is the feature inside the visible masks? |
+| `in_mask(0, 'layer_id')` | Is it inside this mask? Several ids can be given. |
+| `$mask_geometry` | Geometry of the visible masks |
+| `mask_geometry('layer_id')` | Geometry of this mask |
+
+The first argument of `in_mask` is the EPSG code of the features, or 0 for the one of their layer. Masks are identified by the id of their layer, shown in the tooltip of the list of masks, so they can be renamed freely. Geometries are in the coordinate system of the mask.
+
+## Python
+
+```python
+from mask import aeag_mask
+
+# mask the selected polygons (updates the first mask of the project, if any)
+layer = aeag_mask.do()
+
+# add a mask from a geometry
+crs = QgsCoordinateReferenceSystem("EPSG:2154")
+geom = QgsGeometry.fromWkt("POLYGON((356419 6120047, 1051423 6120047, 1051423 6595985, 356419 6595985, 356419 6120047))")
+layer = aeag_mask.do(crs, [geom], "My mask", new_mask=True)
+
+# update it
+aeag_mask.do(crs, [geom.buffer(1000, 5)], layer_id=layer.id())
+```
+
+More details in the [documentation](docs/index.md).
+
+## Development
+
+Run the tests with the Python of QGIS, for instance on Windows:
+
+```
+"C:\Program Files\QGIS 4.4.0\bin\python-qgis.bat" tests\test_mask.py
+```
+
+## En français
+
+Mettez en valeur une zone d'intérêt : sélectionnez des polygones, et tout ce qui les entoure s'estompe. Les étiquettes peuvent être limitées à la même zone.
+
+Un projet peut contenir plusieurs masques, chacun avec son emprise, son style et son filtre d'étiquettes. Un masque peut suivre l'entité courante d'un atlas. L'extension nécessite QGIS 3.40 ou plus récent, et son interface est traduite en français.
+
+Pour l'installer, téléchargez le fichier zip de la [dernière version](https://github.com/danzig666/qgis-mask/releases/latest), puis utilisez *Installer depuis un ZIP* dans le gestionnaire d'extensions. Le mode d'emploi se trouve dans la [documentation](docs/index.md#en-français).
+
+## Credits
+
+Original authors: Hugo Mercier ([mhugo](https://github.com/mhugo), Oslandia), Xavier Culos ([xcaeag](https://github.com/xcaeag), Agence de l'eau Adour-Garonne) and Régis Haubourg ([haubourg](https://github.com/haubourg)). The original plugin was funded by the [Agence de l'eau Adour-Garonne](https://eau-adour-garonne.fr).
+
+## License
+
+GNU General Public License, version 2 or later. See [LICENSE](mask/LICENSE).

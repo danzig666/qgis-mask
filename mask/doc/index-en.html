@@ -1,14 +1,36 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <title>Mask QGis Plugin - Redirecting...</title>
-    <script>var anchor = window.location.hash.substr(1); location.href = "http://aeag.github.io/mask"</script>
+<meta charset="utf-8">
+<title>Mask</title>
+<style>body{font-family:sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5}code{background:#eee;padding:0 .2em}</style>
 </head>
-
 <body>
-    <p>Redirection to the <a href=""http://aeag.github.io/mask"">online documentation...</a></p>
+<h1>Mask</h1>
+<h2>Create a mask</h2>
+<ol>
+<li>Select one or several polygons in a layer.</li>
+<li>Click on the toolbar button to open the <i>Masks</i> window, and on <b>+</b> if the project already has masks.</li>
+<li>Adjust the options and click on <i>Apply</i>.</li>
+</ol>
+<p>The arrow of the toolbar button gives access to <i>Mask the selected polygons</i>, that uses your default options without opening the window.</p>
+<p>The window can stay open while you select other polygons. An asterisk marks the masks with changes that are not applied yet.</p>
+<h2>Options</h2>
+<ul>
+<li><b>Area</b>: replace or extend the mask with the selected polygons, add a buffer (in the units of the mask layer, shown next to the value).</li>
+<li><b>Style</b>: click on the symbol to edit it, or pick one in your style library. <i>All symbology options</i> opens the same page as the layer properties. The <i>Style</i> menu loads and saves .qml files: the style of any polygon layer can be used. The mask is also a regular layer, that can be styled in the layer styling panel.</li>
+<li><b>Labels</b>: the layers whose labels are only shown inside the mask. It works with the <i>Show label</i> property of the layer; if you already use it, your expression is kept.</li>
+<li><b>Advanced</b>: atlas, simplification of the geometry used in expressions, storage in a file.</li>
+</ul>
+<h2>Several masks</h2>
+<p>When the labels of a layer are filtered by several visible masks, the labels tab lets you choose between the labels inside at least one of them and inside all of them. Hidden masks are ignored.</p>
+<h2>Expressions</h2>
+<ul>
+<li><code>in_mask(0)</code>: is the feature inside the visible masks? The argument is the EPSG code of the feature, 0 for the one of its layer.</li>
+<li><code>in_mask(0, 'mask_layer_id')</code>: the same for the given masks.</li>
+<li><code>$mask_geometry</code>, <code>mask_geometry('mask_layer_id')</code>: geometry of the mask, in its own coordinate system.</li>
+</ul>
+<p>Masks are identified by the id of their layer, shown in the tooltip of the list of masks. They can be renamed freely.</p>
+<p><a href="en/tips.html">How to filter the legend with the mask</a> - <a href="https://aeag.github.io/mask/">Online documentation</a> (older versions)</p>
 </body>
-
 </html>

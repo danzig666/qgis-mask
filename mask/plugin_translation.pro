@@ -1,12 +1,10 @@
-# pylupdate6 --verbose --ts i18n/fr.ts aeag_mask.py logic/mask_filter.py logic/mask_parameters.py logic/style_tools.py ui/layerlist.py ui/maindialog.py  ui/ui_layer_list.ui ui/ui_plugin_mask.ui
+# pylupdate6 --no-obsolete --ts i18n/fr.ts aeag_mask.py logic/expressions.py logic/layer_io.py logic/mask_manager.py logic/style_tools.py ui/mask_dialog.py ui/style_widget.py
 SOURCES         = aeag_mask.py \
-                  logic/mask_filter.py \
-                  logic/mask_parameters.py \
+                  logic/expressions.py \
+                  logic/layer_io.py \
+                  logic/mask_manager.py \
                   logic/style_tools.py \
-                  ui/layerlist.py \
-                  ui/maindialog.py \
-
-FORMS           = ui/ui_layer_list.ui \
-                  ui/ui_plugin_mask.ui
+                  ui/mask_dialog.py \
+                  ui/style_widget.py
 
 TRANSLATIONS    = i18n/fr.ts
