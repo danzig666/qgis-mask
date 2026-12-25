@@ -125,6 +125,8 @@ class MaskManager(QObject):
         self.combine = COMBINE_ANY
         self.snapshot = Snapshot()
         self._masks = []
+        # (layer id, parameters) of the masks whose layer cannot be read for now
+        self._unavailable = []
         self._closing_project = False
 
     # -- signals of QGIS
@@ -156,6 +158,7 @@ class MaskManager(QObject):
         # The layers are going to be removed with the project: nothing to clean up
         self._closing_project = True
         self._masks = []
+        self._unavailable = []
         self.combine = COMBINE_ANY
         self.update_snapshot()
 
@@ -165,7 +168,12 @@ class MaskManager(QObject):
 
     def _on_layer_will_be_removed(self, layer_id):
         mask = self.mask(layer_id)
-        if mask is None or self._closing_project:
+        if self._closing_project:
+            return
+        if any(i == layer_id for i, _ in self._unavailable):
+            self._unavailable = [u for u in self._unavailable if u[0] != layer_id]
+            self.save()
+        if mask is None:
             return
         self._masks.remove(mask)
         self.set_limited_layers(layer_id, [])
@@ -396,7 +404,7 @@ class MaskManager(QObject):
     # -- storage in the project
 
     def save(self):
-        if not self._masks:
+        if not self._masks and not self._unavailable:
             self.project.removeEntry(SCOPE, "")
             return
         payload = {
@@ -405,6 +413,10 @@ class MaskManager(QObject):
             "masks": [
                 {"layer_id": m.layer_id, "parameters": m.parameters.to_dict()}
                 for m in self._masks
+            ]
+            + [
+                {"layer_id": i, "parameters": p.to_dict() if p else None}
+                for i, p in self._unavailable
             ],
         }
         data = base64.b64encode(json.dumps(payload).encode("utf-8")).decode("ascii")
@@ -445,6 +457,7 @@ class MaskManager(QObject):
         """Read the masks of the project. Return the names of the ones whose options
         were lost."""
         self._masks = []
+        self._unavailable = []
         self._closing_project = False
         self.combine = COMBINE_ANY
         incomplete = []
@@ -458,6 +471,8 @@ class MaskManager(QObject):
             layer = self.project.mapLayer(layer_id)
             if not isinstance(layer, QgsVectorLayer) or not layer.isValid():
                 log(f"The layer of the mask {layer_id} is not available")
+                if layer is not None:
+                    self._unavailable.append((layer_id, parameters))
                 continue
             in_layer = [QgsGeometry(f.geometry()) for f in layer.getFeatures()]
             if parameters is None:

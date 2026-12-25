@@ -26,7 +26,7 @@ Highlight an area of interest: select polygons, and everything around them is co
 ## Installation
 
 1. Uninstall the original *Mask* plugin, or *Mask Manager* 2.1 or older, if you have it. Your projects and options are kept.
-2. Download `mask-manager-2.3.0.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
+2. Download `mask-manager-2.3.1.zip` from the [releases page](https://github.com/danzig666/qgis-mask/releases/latest).
 3. In QGIS, open *Plugins > Manage and Install Plugins… > Install from ZIP* and choose the file.
 
 Both plugins define the `in_mask()` function, so they must not be active at the same time. Scripts written for the original plugin have to use `from mask_manager import aeag_mask`.

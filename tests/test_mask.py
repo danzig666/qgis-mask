@@ -295,6 +295,38 @@ class TestManager(MaskTestCase):
         self.assertEqual([m.layer.featureCount() for m in masks], [1, 1])
         self.assertEqual(mask_filter.filter_ids(PROJECT.mapLayer(labeled_id)), ids)
 
+    def test_mask_with_missing_file_is_not_forgotten(self):
+        """The file is on a drive that is not connected: the options are kept"""
+        params = MaskParameters()
+        params.do_buffer, params.buffer_units = True, 10
+        params.do_save_as = True
+        params.file_path = os.path.join(self.tmp, "mask.geojson")
+        mask_id = self.create(parameters=params).layer_id
+        path = os.path.join(self.tmp, "p.qgs")
+
+        self.assertTrue(PROJECT.write(path))
+        PROJECT.clear()
+        os.rename(params.file_path, params.file_path + ".away")
+        self.assertTrue(PROJECT.read(path))
+        self.iface.projectRead.emit()
+        self.assertIsNone(self.manager.mask(mask_id))
+        other_id = self.create(name="Other").layer_id
+        self.manager.remove(other_id)
+        self.create(name="Other")
+        PROJECT.write(path)
+        # but it is forgotten when its layer is removed
+        for layer_id in list(PROJECT.mapLayers()):
+            PROJECT.removeMapLayer(layer_id)
+        self.assertEqual(PROJECT.readEntry("Mask", "masks", "")[0], "")
+        PROJECT.clear()
+        os.rename(params.file_path + ".away", params.file_path)
+        self.assertTrue(PROJECT.read(path))
+        self.iface.projectRead.emit()
+        mask = self.manager.mask(mask_id)
+        self.assertIsNotNone(mask)
+        self.assertEqual(mask.parameters.buffer_units, 10)
+        self.assertEqual(mask.parameters.orig_geometry[0].area(), 10000)
+
     def test_clearing_project_does_not_touch_filters(self):
         self.create()
         PROJECT.clear()
@@ -522,6 +554,14 @@ class TestExpressions(MaskTestCase):
         self.create(square(0, 0, 222000))
         for srid in (4326, 0):
             self.assertEqual(self.values(layer, f"in_mask({srid})"), [True, False])
+
+    def test_layer_crs_is_not_epsg(self):
+        """The number of an ESRI CRS (layers of ArcGIS) is not an EPSG code"""
+        crs = QgsCoordinateReferenceSystem("ESRI:102100")
+        points = [QgsGeometry.fromWkt(f"Point({x} 0)") for x in (1000000, 5000000)]
+        layer = make_layer("l", points, crs, "Point")
+        self.create(square(8, -1, 2), crs=WGS84)
+        self.assertEqual(self.values(layer, show_expression(layer)), [True, False])
 
     def test_methods(self):
         big = square(-1000, -1000, 5000)  # contains the mask

@@ -110,6 +110,7 @@ class Snapshot:
         self.combine = combine
         self._transform_context = transform_context
         self._transforms = {}
+        self._known_srids = {}
         self._combined = {}
         self._visibility_key = f"_mask_visible_{next(self._serials)}"
 
@@ -144,6 +145,13 @@ class Snapshot:
             self._transforms[key] = transform if usable else None
         return self._transforms[key]
 
+    def _is_known(self, srid):
+        """False for the numbers that QGIS gives to CRS without any EPSG code"""
+        if srid not in self._known_srids:
+            crs = QgsCoordinateReferenceSystem.fromEpsgId(srid)
+            self._known_srids[srid] = crs.isValid()
+        return self._known_srids[srid]
+
     def in_mask(self, context, srid, ids=()):
         states = self._active(context, ids)
         if not states:
@@ -154,7 +162,9 @@ class Snapshot:
             return False
 
         # 0: "the CRS of the layer", which the map rendering gives us
-        source = int(srid or 0) or context.variable("layer_crs") or 0
+        source = int(srid or 0)
+        if not source or not self._is_known(source):
+            source = context.variable("layer_crs") or source
         results = (self._test(state, geom, source) for state in states)
         return all(results) if self.combine == COMBINE_ALL else any(results)
 
