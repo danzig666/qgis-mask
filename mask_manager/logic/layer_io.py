@@ -20,6 +20,9 @@ from .common import MaskError, translate
 # formats that can hold several layers: never replace the whole file
 MULTI_LAYER_DRIVERS = ("GPKG", "SQLite")
 
+# custom property of the temporary mask layers: their own id, to recognize the copies
+MASK_ID = "mask_manager/layer_id"
+
 
 def polygons_only(geom):
     """Valid multipolygon made of the polygons of geom (null if there is none)"""
@@ -53,8 +56,17 @@ def mark_as_saved(layer):
     content of this temporary layer will be lost"""
     if layer.providerType() == "memory":
         layer.setCustomProperty("skipMemoryLayersCheck", 1)
+        layer.setCustomProperty(MASK_ID, layer.id())
     else:
         layer.removeCustomProperty("skipMemoryLayersCheck")
+        layer.removeCustomProperty(MASK_ID)
+
+
+def unmark_copy(layer):
+    """The copy of a mask layer is an ordinary temporary layer: QGIS has to warn"""
+    if layer and layer.customProperty(MASK_ID, layer.id()) != layer.id():
+        layer.removeCustomProperty("skipMemoryLayersCheck")
+        layer.removeCustomProperty(MASK_ID)
 
 
 def set_layer_geometry(layer, geom):

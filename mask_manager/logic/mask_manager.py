@@ -17,7 +17,7 @@ from qgis.core import (
     QgsVectorLayer,
     QgsWkbTypes,
 )
-from qgis.PyQt.QtCore import QObject, pyqtSignal
+from qgis.PyQt.QtCore import QObject, QTimer, pyqtSignal
 
 from . import layer_io, mask_filter, style_tools
 from .common import MaskError, log, translate
@@ -127,6 +127,8 @@ class MaskManager(QObject):
         self._masks = []
         # (layer id, parameters) of the masks whose layer cannot be read for now
         self._unavailable = []
+        # ids of all the masks in the order of the project
+        self._saved_order = []
         self._closing_project = False
 
     # -- signals of QGIS
@@ -134,6 +136,7 @@ class MaskManager(QObject):
     def _connections(self):
         root = self.project.layerTreeRoot()
         return (
+            (self.project.layerWasAdded, self._on_layer_was_added),
             (self.project.layerWillBeRemoved, self._on_layer_will_be_removed),
             (self.project.aboutToBeCleared, self._on_about_to_be_cleared),
             (self.project.cleared, self._on_cleared),
@@ -165,6 +168,13 @@ class MaskManager(QObject):
     def _on_cleared(self):
         self._closing_project = False
         self.masksChanged.emit()
+
+    def _on_layer_was_added(self, layer):
+        layer_id = layer.id()
+        # "Duplicate Layer" copies the custom properties after it has added the layer
+        QTimer.singleShot(
+            0, lambda: layer_io.unmark_copy(self.project.mapLayer(layer_id))
+        )
 
     def _on_layer_will_be_removed(self, layer_id):
         mask = self.mask(layer_id)
@@ -407,16 +417,16 @@ class MaskManager(QObject):
         if not self._masks and not self._unavailable:
             self.project.removeEntry(SCOPE, "")
             return
+        masks = [(m.layer_id, m.parameters) for m in self._masks] + self._unavailable
+        # the unavailable masks keep their place, the new masks come last
+        order = {i: n for n, i in enumerate(self._saved_order)}
+        masks.sort(key=lambda m: order.get(m[0], len(order)))
         payload = {
             "version": MaskParameters.SERIAL_VERSION,
             "combine": self.combine,
             "masks": [
-                {"layer_id": m.layer_id, "parameters": m.parameters.to_dict()}
-                for m in self._masks
-            ]
-            + [
                 {"layer_id": i, "parameters": p.to_dict() if p else None}
-                for i, p in self._unavailable
+                for i, p in masks
             ],
         }
         data = base64.b64encode(json.dumps(payload).encode("utf-8")).decode("ascii")
@@ -467,6 +477,7 @@ class MaskManager(QObject):
             log(f"Cannot read the masks of the project - {e}")
             entries = []
 
+        self._saved_order = [layer_id for layer_id, _ in entries]
         for layer_id, parameters in entries:
             layer = self.project.mapLayer(layer_id)
             if not isinstance(layer, QgsVectorLayer) or not layer.isValid():

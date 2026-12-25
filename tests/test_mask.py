@@ -327,6 +327,55 @@ class TestManager(MaskTestCase):
         self.assertEqual(mask.parameters.buffer_units, 10)
         self.assertEqual(mask.parameters.orig_geometry[0].area(), 10000)
 
+    def test_unavailable_mask_keeps_its_place(self):
+        params = MaskParameters()
+        params.do_save_as = True
+        params.file_path = os.path.join(self.tmp, "mask.geojson")
+        ids = [
+            self.create(name="A").layer_id,
+            self.create(name="B", parameters=params).layer_id,
+            self.create(name="C").layer_id,
+        ]
+        path = os.path.join(self.tmp, "p.qgs")
+        self.assertTrue(PROJECT.write(path))
+        PROJECT.clear()
+        os.rename(params.file_path, params.file_path + ".away")
+        self.assertTrue(PROJECT.read(path))
+        self.iface.projectRead.emit()
+        ids.append(self.create(name="D").layer_id)
+        PROJECT.write(path)
+        PROJECT.clear()
+        os.rename(params.file_path + ".away", params.file_path)
+        self.assertTrue(PROJECT.read(path))
+        self.iface.projectRead.emit()
+        self.assertEqual([m.layer_id for m in self.manager.masks()], ids)
+
+    def test_copy_of_a_mask_is_an_ordinary_temporary_layer(self):
+        """QGIS warns before the content of the copy is lost, not for the mask"""
+        flag = "skipMemoryLayersCheck"
+        mask = self.create()
+        copy = mask.layer.clone()
+        PROJECT.addMapLayer(copy)
+        # done by QGIS after the layer was added
+        copy.setCustomProperties(mask.layer.customProperties())
+        app.processEvents()
+        self.assertIsNone(copy.customProperty(flag))
+        self.assertEqual(mask.layer.customProperty(flag), 1)
+        # the temporary layers of other plugins are left alone
+        other = QgsVectorLayer("Polygon", "other", "memory")
+        other.setCustomProperty(flag, 1)
+        PROJECT.addMapLayer(other)
+        app.processEvents()
+        self.assertEqual(other.customProperty(flag), 1)
+
+        path = os.path.join(self.tmp, "p.qgs")
+        self.assertTrue(PROJECT.write(path))
+        PROJECT.clear()
+        self.assertTrue(PROJECT.read(path))
+        self.iface.projectRead.emit()
+        mask = self.manager.mask(mask.layer_id)
+        self.assertEqual(int(mask.layer.customProperty(flag)), 1)
+
     def test_clearing_project_does_not_touch_filters(self):
         self.create()
         PROJECT.clear()
